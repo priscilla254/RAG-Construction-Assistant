@@ -115,6 +115,15 @@ python scripts/run_eval.py --k 5 --output eval/results.json   # never write to a
 
 **Grounded generation, not “chat over PDFs”.** The LLM sees only retrieved passages. Claims must use `[n]`; the source list is built from chunk headings so document names cannot be invented. Streamlit shows cited passages only. This is guidance from the source documents, not legal advice.
 
+## Out-of-date source content
+
+The assistant answers from the documents as published, and some of them predate current law:
+
+- **HSE notification (HSG150, 2006).** HSG150 says to notify HSE if the work will last longer than 30 days or involve more than 500 person days. Under CDM 2015, a project is notifiable if it will last longer than 30 working days *and* have more than 20 workers working at the same time, or if it will exceed 500 person days.
+- **Electrical standard (Approved Document P).** The corpus cites BS 7671:2008 incorporating Amendment 1:2011, which has since been superseded by later editions.
+
+The eval's key facts follow the corpus, not current law, because they test whether answers are faithful to the documents. Check current regulations before relying on any answer.
+
 ## Layout
 
 ```
