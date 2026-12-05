@@ -13,6 +13,8 @@ python -m pytest tests/test_retriever.py -k max_per_source       # single file /
 streamlit run app.py                                             # demo app
 python scripts/cli.py "question"                                 # --debug shows retrieved chunks; --file scripts/batch_questions.txt for batch
 python scripts/run_eval.py --k 5 --output eval/results.json      # never write to a committed eval/results-*.json
+python scripts/generate_answers.py --output eval/answers-new.json                # answer every eval question (Groq)
+python scripts/judge_answers.py --answers eval/answers-new.json --output eval/judgments-new.json --baseline eval/judgments.json
 ```
 
 Index rebuild (needs the original PDFs in `data/raw/`, which is gitignored):
@@ -27,6 +29,7 @@ python scripts/run_embedding.py   # -> data/chroma_db (full rebuild)
 
 - Re-run embedding after any chunking change.
 - Re-run the eval after chunking or retrieval changes; recall@5 must not drop below 0.925 (baseline: `eval/results-k5-max-per-source.json`).
+- Re-run answer generation and the judge (commands above) after changing the prompt, generator or retrieval; never overwrite the committed `eval/answers.json` or `eval/judgments.json`. `--baseline` fails the run if required facts stated drop below 38/61, contradicted facts rise above 0, refusals fall below 5/5 or more answerable questions are refused than the baseline's 1. Faithfulness (0.833) is approximate, so a drop of more than 0.05 only warns: investigate it rather than treating it as a hard floor.
 - Keep `data/chunks.jsonl` and `data/chroma_db/` committed; Streamlit Cloud serves from them and has no PDFs.
 - Keep `Chunk.embedding_text` and `Chunk.text` separate.
 - `RetrievalPipeline.answer()` is the single entry point for `app.py` and `scripts/cli.py`.

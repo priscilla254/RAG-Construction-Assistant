@@ -47,3 +47,22 @@ Committed results (baselines; do not overwrite). Only the two max-3-per-PDF file
 | `results-k10-max-per-source.json` | max 3 per PDF, k=10 | 0.925 | 18/20 |
 | `results-k10.json` | no cap, k=10 | 0.875 | 17/20 |
 | `results-k10-per-source.json` | per-source hybrid, k=10 | 0.900 | 17/20 |
+
+## Answer quality
+
+`scripts/generate_answers.py` saves an answer and its passages for every eval question (`eval/answers.json`); `scripts/judge_answers.py` grades them with a judge model from a different family (`eval/judgments.json`). The judge checks each `key_facts` entry against the answer and the passages, grades every cited sentence against the passages it cites, and checks refusals. A missed required fact counts as a retrieval failure if it is not in the passages and a generation failure if it is. `--baseline eval/judgments.json` compares a new run with the baseline below: required facts stated, contradicted facts, refusals and wrongly refused questions are hard floors (exit 1); faithfulness warns on a drop of more than 0.05 (`FAITHFULNESS_WARN_DROP`).
+
+Baseline (`eval/judgments.json`; answers from commit `f17bc2c`, generator `openai/gpt-oss-20b` at temperature 0.1, k=5, max 3 per PDF; judge `qwen/qwen3.8-27b`, prompt version 2):
+
+| Measure | Score |
+|---|---|
+| Required facts stated | 38/61 (mean coverage 0.681); 10/20 answers fully correct |
+| Contradicted facts | 0 |
+| Missed required facts | 20 retrieval, 3 generation |
+| Refusals | 5/5 negatives refused; 1 answerable question wrongly refused (Q1) |
+| Faithfulness (supported / cited claims) | 0.833 (55/66; 10 partial, 1 unsupported) |
+| Uncited claims | 11; 1 answer with no citations |
+
+Judge validation (`eval/hand_labels.csv`, `scripts/analyse_labels.py`): 105 verdicts sampled by stratum and labelled blind. The labels were written by Claude acting as a domain expert using only the three source documents, not by a person. Agreement with the judge, as Cohen's kappa: refusals 1.0, fact in answer 0.90, fact in passages 0.95, sentence grades 0.79. Facts, refusals and the retrieval/generation split can be trusted. Faithfulness is approximate: re-estimated from the labels it is about 0.77, with a wide margin, because the judge's "supported" verdicts are sometimes too generous.
+
+Caveats: the scores come from one generation run, and the judge's verdicts vary a little between runs even at temperature 0. The truncated HSG141 paragraph 82 chunk costs Q10 marks it may not deserve.

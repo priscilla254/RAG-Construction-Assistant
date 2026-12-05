@@ -310,3 +310,68 @@ def test_a_request_too_large_for_the_limit_is_recorded_without_waiting(monkeypat
     assert saved["judgments"][0]["error"].startswith("JudgeError: request too large")
     assert saved["judgments"][1]["refusal_correct"] is True
     assert client.requests[0]["max_tokens"] == judge_answers.MAX_OUTPUT_TOKENS
+
+
+# ------------------------------------------------------------ baseline
+
+BASELINE = {
+    "required_facts_stated": 38, "required_facts_total": 61, "mean_required_coverage": 0.681,
+    "contradicted_facts": 0, "negatives": 5, "refusals_correct": 5, "wrongly_refused": 1,
+    "faithfulness": 0.833,
+}
+
+
+def _statuses(**changes) -> dict:
+    checks = judge_answers.compare_to_baseline({**BASELINE, **changes}, BASELINE)
+    return {c["check"]: c["status"] for c in checks}
+
+
+def test_a_run_matching_or_beating_the_baseline_passes():
+    assert set(_statuses().values()) == {"ok"}
+    assert set(_statuses(required_facts_stated=40, wrongly_refused=0).values()) == {"ok"}
+
+
+def test_each_hard_floor_fails_on_its_own():
+    assert _statuses(required_facts_stated=37)["required facts stated"] == "FAIL"
+    assert _statuses(contradicted_facts=1)["contradicted facts"] == "FAIL"
+    assert _statuses(refusals_correct=4)["refusals correct"] == "FAIL"
+    assert _statuses(wrongly_refused=2)["wrongly refused"] == "FAIL"
+
+
+def test_faithfulness_only_warns_and_only_beyond_the_margin():
+    assert _statuses(faithfulness=0.80)["faithfulness"] == "ok"
+    assert _statuses(faithfulness=0.75)["faithfulness"] == "WARN"
+
+
+def test_coverage_is_compared_when_the_key_facts_changed():
+    statuses = _statuses(required_facts_total=64, required_facts_stated=36,
+                         mean_required_coverage=0.69)
+    assert "required facts stated" not in statuses
+    assert statuses["mean required coverage"] == "ok"
+
+
+def test_a_run_below_the_baseline_exits_1(monkeypatch, tmp_path, capsys):
+    baseline = tmp_path / "baseline.json"
+    # The fake run states 1 of 2 required facts; a baseline of 2/2 is better.
+    baseline.write_text(json.dumps({"summary": {
+        "required_facts_stated": 2, "required_facts_total": 2, "mean_required_coverage": 1.0,
+        "contradicted_facts": 0, "negatives": 1, "refusals_correct": 1, "wrongly_refused": 0,
+        "faithfulness": 0.5,
+    }}), encoding="utf-8")
+    client = _FakeClient([_guard_verdict(), REFUSAL_VERDICT])
+
+    code, saved = _run(monkeypatch, tmp_path, client, extra_args=["--baseline", str(baseline)])
+
+    assert code == 1 and saved["summary"]["judged"] == 2
+    assert "FAILED: required facts stated" in capsys.readouterr().out
+
+
+def test_the_baseline_file_cannot_be_the_output(monkeypatch, tmp_path, capsys):
+    output = tmp_path / "judgments.json"
+    output.write_text(json.dumps({"summary": BASELINE, "judgments": []}), encoding="utf-8")
+
+    code, _ = _run(monkeypatch, tmp_path, _FakeClient([]), extra_args=["--baseline", str(output)])
+
+    assert code == 1
+    assert "baseline file" in capsys.readouterr().err
+    assert json.loads(output.read_text(encoding="utf-8"))["summary"] == BASELINE

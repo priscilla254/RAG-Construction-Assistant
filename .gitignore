@@ -31,3 +31,7 @@ htmlcov/
 Thumbs.db
 .idea/
 .vscode/
+
+# Scratch answer/judge runs (the committed baselines are eval/answers.json and eval/judgments.json)
+eval/answers-new.json
+eval/judgments-new.json

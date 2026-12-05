@@ -46,6 +46,9 @@ RATE_LIMIT_WAITS = (20, 40, 60)
 # reply asking for more can never be served; reasons and quotes are kept short.
 MAX_OUTPUT_TOKENS = 1000
 JSON_ATTEMPTS = 2
+# A faithfulness drop bigger than this is a warning, not a failure: the judge's
+# sentence grades are its least reliable check (kappa 0.79 against hand labels).
+FAITHFULNESS_WARN_DROP = 0.05
 
 FACT_VERDICTS = {"stated", "missing", "contradicted"}
 SENTENCE_VERDICTS = {"supported", "partial", "unsupported"}
@@ -82,7 +85,28 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Ignore judgments already in the output file and redo every question",
     )
+    parser.add_argument(
+        "--baseline",
+        metavar="PATH",
+        help="Committed judgments to compare against (e.g. eval/judgments.json); "
+        "exit 1 if a floor is broken",
+    )
     args = parser.parse_args(argv)
+
+    baseline = None
+    if args.baseline:
+        baseline_path = Path(args.baseline)
+        if not baseline_path.is_file():
+            print(f"Not found: {baseline_path}", file=sys.stderr)
+            return 1
+        if baseline_path.resolve() == Path(args.output).resolve():
+            print(
+                "--output is the baseline file; write the new run elsewhere "
+                "(e.g. --output eval/judgments-new.json).",
+                file=sys.stderr,
+            )
+            return 1
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))["summary"]
 
     answers_path, eval_path = Path(args.answers), Path(args.eval_set)
     for path in (answers_path, eval_path):
@@ -142,7 +166,17 @@ def main(argv: list[str] | None = None) -> int:
     print(format_summary(report["summary"]))
     print(f"\nWrote {output_path.resolve()}")
     errors = sum(1 for row in report["judgments"] if row.get("error"))
-    return 1 if stopped or errors else 0
+    if stopped or errors:
+        if baseline is not None:
+            print("\nBaseline not compared: the run is incomplete.")
+        return 1
+    if baseline is not None:
+        checks = compare_to_baseline(report["summary"], baseline)
+        print()
+        print(format_comparison(checks))
+        if any(check["status"] == "FAIL" for check in checks):
+            return 1
+    return 0
 
 
 # ---------------------------------------------------------------- pairing
@@ -517,6 +551,85 @@ def format_summary(s: dict) -> str:
             f"Judge quotes not found     {s['unverified_quotes']}",
         ]
     )
+
+
+# ---------------------------------------------------------------- baseline
+
+
+def compare_to_baseline(summary: dict, baseline: dict) -> list[dict]:
+    """Check a new run's summary against the baseline's.
+
+    Hard floors (FAIL): required facts stated, contradicted facts, refusals of
+    the negatives, answerable questions wrongly refused. Faithfulness only
+    warns, because the judge's sentence grades are noisier.
+    """
+    checks = []
+
+    def add(name, base, new, worse, warn_only=False):
+        status = ("WARN" if warn_only else "FAIL") if worse else "ok"
+        checks.append({"check": name, "baseline": base, "new": new, "status": status})
+
+    if summary["required_facts_total"] == baseline["required_facts_total"]:
+        add(
+            "required facts stated",
+            f"{baseline['required_facts_stated']}/{baseline['required_facts_total']}",
+            f"{summary['required_facts_stated']}/{summary['required_facts_total']}",
+            summary["required_facts_stated"] < baseline["required_facts_stated"],
+        )
+    else:
+        # The eval set's key facts changed, so counts are not comparable.
+        add(
+            "mean required coverage",
+            baseline["mean_required_coverage"],
+            summary["mean_required_coverage"],
+            (summary["mean_required_coverage"] or 0) < (baseline["mean_required_coverage"] or 0),
+        )
+    add(
+        "contradicted facts",
+        baseline["contradicted_facts"],
+        summary["contradicted_facts"],
+        summary["contradicted_facts"] > baseline["contradicted_facts"],
+    )
+    add(
+        "refusals correct",
+        f"{baseline['refusals_correct']}/{baseline['negatives']}",
+        f"{summary['refusals_correct']}/{summary['negatives']}",
+        summary["negatives"] - summary["refusals_correct"]
+        > baseline["negatives"] - baseline["refusals_correct"],
+    )
+    add(
+        "wrongly refused",
+        baseline["wrongly_refused"],
+        summary["wrongly_refused"],
+        summary["wrongly_refused"] > baseline["wrongly_refused"],
+    )
+    base_f, new_f = baseline["faithfulness"], summary["faithfulness"]
+    add(
+        "faithfulness",
+        base_f,
+        new_f,
+        base_f is not None and new_f is not None and base_f - new_f > FAITHFULNESS_WARN_DROP,
+        warn_only=True,
+    )
+    return checks
+
+
+def format_comparison(checks: list[dict]) -> str:
+    lines = ["Against the baseline"]
+    for c in checks:
+        lines.append(
+            f"  {c['check']:<24} baseline {str(c['baseline']):<8}"
+            f" new {str(c['new']):<8} {c['status']}"
+        )
+    failed = [c["check"] for c in checks if c["status"] == "FAIL"]
+    warned = [c["check"] for c in checks if c["status"] == "WARN"]
+    if failed:
+        lines.append(f"FAILED: {', '.join(failed)}")
+    elif warned:
+        lines.append(f"Passed, but investigate: {', '.join(warned)}")
+    else:
+        lines.append("Passed")
+    return "\n".join(lines)
 
 
 # ---------------------------------------------------------------- helpers
