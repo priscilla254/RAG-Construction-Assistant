@@ -26,7 +26,7 @@ python scripts/run_embedding.py   # -> data/chroma_db (full rebuild)
 ## Rules
 
 - Re-run embedding after any chunking change.
-- Re-run the eval after chunking or retrieval changes; recall@5 must not drop below 0.900 (baseline: `eval/results-k5-max-per-source.json`).
+- Re-run the eval after chunking or retrieval changes; recall@5 must not drop below 0.925 (baseline: `eval/results-k5-max-per-source.json`).
 - Keep `data/chunks.jsonl` and `data/chroma_db/` committed; Streamlit Cloud serves from them and has no PDFs.
 - Keep `Chunk.embedding_text` and `Chunk.text` separate.
 - `RetrievalPipeline.answer()` is the single entry point for `app.py` and `scripts/cli.py`.

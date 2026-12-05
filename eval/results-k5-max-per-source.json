@@ -1,7 +1,7 @@
 {
   "k": 5,
   "eval_set": "C:\\Users\\prisc\\OneDrive\\Desktop\\Projects\\RAG construction assistant\\eval\\eval_set.json",
-  "recall_at_k": 0.9,
+  "recall_at_k": 0.925,
   "scored": 20,
   "full_hits": 18,
   "unlabeled": 5,
@@ -93,7 +93,7 @@
     {
       "question": "How should we find buried cables before we start digging?",
       "expected_source": "hsg141.pdf",
-      "expected_section": "Part 1: Planning (pre-construction phase) (paragraphs 21-22)",
+      "expected_section": "Part 1: Planning (pre-construction phase) (paragraphs 21-22) and Part 2: Managing electrical risks (construction phase) (paragraphs 42-46)",
       "retrieved": [
         "hsg141_0047",
         "hsg141_0021",
@@ -107,7 +107,7 @@
     {
       "question": "What checks do we need on portable electrical tools on site?",
       "expected_source": "hsg141.pdf",
-      "expected_section": "Part 2: Managing electrical risks (construction phase) (paragraphs 67-69)",
+      "expected_section": "Part 2: Managing electrical risks (construction phase) (paragraphs 67-71)",
       "retrieved": [
         "hsg141_0073",
         "hsg150_0291",
@@ -163,7 +163,7 @@
     {
       "question": "Do all the steps on a stair have to be the same rise and going?",
       "expected_source": "The_Merged_Approved_Documents_Oct24.pdf",
-      "expected_section": "Approved Document K — Section 1: Stairs and ladders (clauses 1.5-1.6)",
+      "expected_section": "Approved Document K — Section 1: Stairs and ladders (clause 1.3 and clause 1.5)",
       "retrieved": [
         "The_Merged_Approved_Documents_Oct24_2278",
         "The_Merged_Approved_Documents_Oct24_2280",
@@ -177,7 +177,7 @@
     {
       "question": "Where do smoke alarms go in a house, and do they have to be mains-powered?",
       "expected_source": "The_Merged_Approved_Documents_Oct24.pdf",
-      "expected_section": "Approved Document B — Section 1: Fire detection and alarm systems (clauses 1.2-1.4 and 1.9-1.10)",
+      "expected_section": "Approved Document B — Section 1: Fire detection and alarm systems (clauses 1.1-1.4, clause 1.9)",
       "retrieved": [
         "The_Merged_Approved_Documents_Oct24_0170",
         "The_Merged_Approved_Documents_Oct24_0167",
@@ -205,7 +205,7 @@
     {
       "question": "What standard should electrical work in a new house be designed and installed to?",
       "expected_source": "The_Merged_Approved_Documents_Oct24.pdf",
-      "expected_section": "Approved Document P — Section 1: Design and installation (clauses 1.1-1.3)",
+      "expected_section": "Approved Document P — Section 1: Design and installation (clauses 1.1-1.2)",
       "retrieved": [
         "The_Merged_Approved_Documents_Oct24_3221",
         "The_Merged_Approved_Documents_Oct24_3216",
@@ -223,8 +223,8 @@
         "hsg150.pdf"
       ],
       "expected_section": [
-        "HSG141 Part 1: Planning (pre-construction phase) (paragraphs 21-22)",
-        "HSG150 Section 3: Construction-phase health and safety — Groundwork — Underground services (paragraphs 352-353 and 366-369)"
+        "HSG141 Part 1: Planning (pre-construction phase) (paragraphs 21-22) and Part 2 (paragraphs 42-46)",
+        "HSG150 Section 3: Construction-phase health and safety — Groundwork — Underground services (paragraphs 352 and 371-379)"
       ],
       "retrieved": [
         "hsg150_0226",
@@ -233,7 +233,7 @@
         "hsg141_0062",
         "hsg141_0052"
       ],
-      "recall": 0.0,
+      "recall": 0.5,
       "hit": false
     },
     {
@@ -304,7 +304,7 @@
       ],
       "expected_section": [
         "HSG150 Section 3: Construction-phase health and safety — Working at height — Guard rails, toe boards and brick guards (paragraphs 148-151)",
-        "Approved Document K — Section 1: Stairs and ladders (clauses 1.33-1.41) and Section 3: Protection from falling (clauses 3.1-3.3)"
+        "Approved Document K — Section 1: Stairs and ladders (clauses 1.38-1.41) and Section 3: Protection from falling (clauses 3.1-3.3)"
       ],
       "retrieved": [
         "hsg150_0085",

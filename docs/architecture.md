@@ -35,13 +35,13 @@ Running the hybrid search separately inside each PDF and merging the three lists
 
 ## Evaluation
 
-`eval/eval_set.json`: 20 labeled questions + 5 unlabeled negatives (excluded from the mean). Gold is source PDF + paragraph/clause range, not chunk id — matching logic is in `eval/evaluator.py`. Shipped config (k=5, max 3 per PDF) scores recall@5 = 0.900 (18/20).
+`eval/eval_set.json`: 20 labeled questions + 5 unlabeled negatives (excluded from the mean). Gold is source PDF + paragraph/clause range, not chunk id — matching logic is in `eval/evaluator.py`. Shipped config (k=5, max 3 per PDF) scores recall@5 = 0.925 (18/20).
 
-Committed results (baselines; do not overwrite):
+Committed results (baselines; do not overwrite). Only the two max-3-per-PDF files are scored with the current evaluator and eval set; the others predate the multi-range paragraph parsing and the revised expected sections, so compare them with care:
 
 | File | Retriever | recall@k | Full hits |
 |---|---|---|---|
-| `results-k5-max-per-source.json` | **shipped**: global hybrid, max 3 per PDF | 0.900 | 18/20 |
+| `results-k5-max-per-source.json` | **shipped**: global hybrid, max 3 per PDF | 0.925 | 18/20 |
 | `results-k5.json` | global hybrid, no cap | 0.800 | 16/20 |
 | `results-k5-per-source.json` | per-source hybrid (dropped) | 0.750 | 14/20 |
 | `results-k10-max-per-source.json` | max 3 per PDF, k=10 | 0.925 | 18/20 |

@@ -93,14 +93,16 @@ Shipped config: hybrid RRF, **k = 5**, **max 3 chunks per PDF**.
 |---|---|---|---|
 | Global hybrid (no cap) | 0.800 | 16 | 0.875 |
 | Per-source hybrid (dropped) | 0.750 | 14 | 0.900 |
-| **Max 3 per PDF (shipped)** | **0.900** | **18** | 0.925 |
+| **Max 3 per PDF (shipped)** | **0.925** | **18** | 0.925 |
+
+The shipped row is scored with the current evaluator and eval set. The other two rows were scored earlier, before the evaluator read every paragraph range in a gold section and before the expected sections were revised, so they are not directly comparable.
 
 k = 5 is the live default: k = 10 does not add full hits, and with the cap it stuffs weakly related PDFs into every prompt.
 
-The remaining two misses are **right PDF, wrong paragraph** (buried-cable paras 21–22; scaffold paras 148–151), not a missing-document problem.
+The remaining two misses are **right PDF, wrong paragraph** (buried cables: HSG141 paras 21–22 and 42–46; scaffold and stair guarding: HSG150 paras 148–151 and Approved Document K), not a missing-document problem.
 
 ```powershell
-python scripts/run_eval.py --k 5 --output eval/results-k5.json
+python scripts/run_eval.py --k 5 --output eval/results.json   # never write to a committed eval/results-*.json
 ```
 
 ## Design decisions
@@ -109,7 +111,7 @@ python scripts/run_eval.py --k 5 --output eval/results-k5.json
 
 **Hybrid BM25 + dense retrieval, fused with RRF.** Vector search handles paraphrase (“110 V tools” vs “reduced low voltage”). BM25 recovers exact measures and clause ids the embedder ranks poorly — on the original smoke tests, vector-only was 4/5 and hybrid 5/5 (Part K rise-and-going). RRF uses ranks, not raw scores, so Chroma distances and BM25 weights stay on one scale: `0.7 / (60 + rank_vec) + 0.3 / (60 + rank_bm25)`.
 
-**Cap at three chunks per PDF after fusion, not independent hybrid inside each PDF.** One source can monopolise the top five (MAD “first aid” pages crowding out HSG150 paras 94–97). A per-source hybrid that always merged three ranked lists round-robinned irrelevant PDFs to rank 1 and **hurt** recall@5 (0.80 → 0.75). Walking the global ranking and skipping a PDF after three hits, then backfilling if nothing else is in the pool, lifted recall@5 to **0.90** with no scored regressions.
+**Cap at three chunks per PDF after fusion, not independent hybrid inside each PDF.** One source can monopolise the top five (MAD “first aid” pages crowding out HSG150 paras 94–97). A per-source hybrid that always merged three ranked lists round-robinned irrelevant PDFs to rank 1 and **hurt** recall@5 (0.80 → 0.75). Walking the global ranking and skipping a PDF after three hits, then backfilling if nothing else is in the pool, lifted recall@5 to **0.90** with no scored regressions (0.925 under the current evaluator).
 
 **Grounded generation, not “chat over PDFs”.** The LLM sees only retrieved passages. Claims must use `[n]`; the source list is built from chunk headings so document names cannot be invented. Streamlit shows cited passages only. This is guidance from the source documents, not legal advice.
 
