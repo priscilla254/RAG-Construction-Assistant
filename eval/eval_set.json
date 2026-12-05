@@ -3,99 +3,201 @@
     "category": 1,
     "question": "How high do scaffold guard rails need to be?",
     "expected_source": "hsg150.pdf",
-    "expected_section": "Section 3: Construction-phase health and safety — Working at height — Guard rails, toe boards and brick guards (paragraphs 148-151)"
+    "expected_section": "Section 3: Construction-phase health and safety — Working at height — Guard rails, toe boards and brick guards (paragraphs 148-151)",
+    "key_facts": [
+      {"fact": "The main guard rail must be at least 950 mm above any edge people could fall from.", "cite": "hsg150.pdf para 149", "required": true},
+      {"fact": "Intermediate guard rails (or suitable alternatives) are needed so the unprotected gap does not exceed 470 mm.", "cite": "hsg150.pdf para 149", "required": true},
+      {"fact": "Toe boards (and brick guards) are needed where objects could roll or be kicked off the edge of the platform.", "cite": "hsg150.pdf para 149", "required": true},
+      {"fact": "Other barriers can be used instead if they are at least 950 mm high, secure and give equivalent protection.", "cite": "hsg150.pdf para 150", "required": false},
+      {"fact": "Brick guards stop materials falling but do not protect people from falling, so they are used in addition to guard rails and toe boards.", "cite": "hsg150.pdf para 151", "required": false}
+    ]
   },
   {
     "category": 1,
     "question": "When do I have to notify HSE about a construction site?",
     "expected_source": "hsg150.pdf",
-    "expected_section": "Section 1: Preparing for work — Notifying the site to HSE (paragraphs 34-36)"
+    "expected_section": "Section 1: Preparing for work — Notifying the site to HSE (paragraphs 34-36)",
+    "key_facts": [
+      {"fact": "HSE must be notified in writing before construction work starts.", "cite": "hsg150.pdf para 34", "required": true},
+      {"fact": "Notification is needed if the work is expected to last longer than 30 days.", "cite": "hsg150.pdf para 34", "required": true},
+      {"fact": "Notification is needed if the work is expected to involve more than 500 person days.", "cite": "hsg150.pdf para 34", "required": true},
+      {"fact": "Form 10 can be used but is not mandatory, and a copy of the notification should be displayed on site.", "cite": "hsg150.pdf para 36", "required": false}
+    ]
   },
   {
     "category": 1,
     "question": "Do we have to provide drinking water on site, and how?",
     "expected_source": "hsg150.pdf",
-    "expected_section": "Section 2: Setting up the site — Welfare facilities — Drinking water (paragraphs 66-68)"
+    "expected_section": "Section 2: Setting up the site — Welfare facilities — Drinking water (paragraphs 66-68)",
+    "key_facts": [
+      {"fact": "A supply of drinking water must be provided, ideally from a tap direct from the mains.", "cite": "hsg150.pdf para 66", "required": true},
+      {"fact": "Water stored in bottles or tanks must be protected from contamination and changed often enough to stop it going stale.", "cite": "hsg150.pdf para 66", "required": true},
+      {"fact": "The drinking water tap must be clearly marked where it could be confused with water or liquids not fit to drink.", "cite": "hsg150.pdf para 67", "required": false},
+      {"fact": "Cups or other drinking vessels should be provided at the tap unless the water comes as an upward jet, such as a drinking fountain.", "cite": "hsg150.pdf para 68", "required": false}
+    ]
   },
   {
     "category": 1,
     "question": "What is an appointed person for first aid, and when do we need one?",
     "expected_source": "hsg150.pdf",
-    "expected_section": "Section 2: Setting up the site — First aid (paragraphs 94-97)"
+    "expected_section": "Section 2: Setting up the site — First aid (paragraphs 94-97)",
+    "key_facts": [
+      {"fact": "An appointed person is someone chosen to take charge when someone is injured or falls ill, including calling an ambulance if needed.", "cite": "hsg150.pdf para 95", "required": true},
+      {"fact": "An appointed person should not give first aid they have not been trained for.", "cite": "hsg150.pdf para 95", "required": true},
+      {"fact": "Every site needs, as a minimum, an appointed person to take charge of first-aid arrangements.", "cite": "hsg150.pdf para 94", "required": true},
+      {"fact": "As a guide, fewer than five workers need at least one appointed person; 5 to 50 workers need at least one trained first aider.", "cite": "hsg150.pdf para 96", "required": true},
+      {"fact": "Over 50 workers, one additional first aider is needed for every 50 employed.", "cite": "hsg150.pdf para 96 (table row missing from chunks.jsonl)", "required": false},
+      {"fact": "First-aid cover must extend to shift, night and weekend working, which may mean appointing or training several people.", "cite": "hsg150.pdf para 97", "required": false}
+    ]
   },
   {
     "category": 1,
     "question": "How far above the landing should a ladder stick up, and how should it be tied?",
     "expected_source": "hsg150.pdf",
-    "expected_section": "Section 3: Construction-phase health and safety — Working at height — Ladders and stepladders (paragraphs 218-223)"
+    "expected_section": "Section 3: Construction-phase health and safety — Working at height — Ladders and stepladders (paragraphs 218-223)",
+    "key_facts": [
+      {"fact": "A ladder used for access to another level should extend at least 1 m above the landing point.", "cite": "hsg150.pdf para 223", "required": true},
+      {"fact": "A ladder used for access to another level should be tied.", "cite": "hsg150.pdf para 223", "required": true},
+      {"fact": "When tying a ladder, both stiles should be tied to a suitable point.", "cite": "hsg150.pdf para 222", "required": true},
+      {"fact": "If tying is not practicable, use a ladder stability device or wedge the foot; footing the ladder is the last resort.", "cite": "hsg150.pdf para 222", "required": false}
+    ]
   },
   {
     "category": 2,
     "question": "Why do we use 110 V on site instead of 230 V mains for tools?",
     "expected_source": "hsg141.pdf",
-    "expected_section": "Part 1: Planning (pre-construction phase) (paragraph 36)"
+    "expected_section": "Part 1: Planning (pre-construction phase) (paragraph 36)",
+    "key_facts": [
+      {"fact": "Reducing the supply voltage to the lowest value necessary reduces the likelihood of a fatal electric shock.", "cite": "hsg141.pdf para 36", "required": true},
+      {"fact": "Battery-operated tools are the safest option and remove the need for extension cables and leads.", "cite": "hsg141.pdf para 36", "required": true},
+      {"fact": "Reduced low-voltage (110 V AC) systems can be used for lighting and power tools where battery tools are not used.", "cite": "hsg141.pdf para 36", "required": true},
+      {"fact": "A 110 V site supply is centre-tapped to earth, so the maximum voltage to earth should not exceed 55 V.", "cite": "hsg150.pdf para 479", "required": false}
+    ]
   },
   {
     "category": 2,
     "question": "How should we find buried cables before we start digging?",
     "expected_source": "hsg141.pdf",
-    "expected_section": "Part 1: Planning (pre-construction phase) (paragraphs 21-22)"
+    "expected_section": "Part 1: Planning (pre-construction phase) (paragraphs 21-22) and Part 2: Managing electrical risks (construction phase) (paragraphs 42-46)",
+    "key_facts": [
+      {"fact": "Find information on all relevant underground services first; utility asset drawings and information held by the client are good starting points.", "cite": "hsg141.pdf para 21", "required": true},
+      {"fact": "Plans and records may not be accurate, so a survey should be done to find the actual position of the cables.", "cite": "hsg141.pdf para 42", "required": true},
+      {"fact": "Cable detection equipment (CATs, used with a signal generator) must be used by trained, competent people.", "cite": "hsg141.pdf para 43", "required": true},
+      {"fact": "Mark the position of services on the ground with durable, clear markings.", "cite": "hsg141.pdf para 44", "required": true},
+      {"fact": "Where there is a risk of contact, confirm the cable's position by exposing it (e.g. trial holes) using safe digging techniques before work.", "cite": "hsg141.pdf para 45", "required": true},
+      {"fact": "Not all cables appear on plans (e.g. supplies to lighting columns, signs and barriers), so look for such items near the excavation.", "cite": "hsg141.pdf para 46", "required": false},
+      {"fact": "If the risk cannot be eliminated by design it must be managed, following HSG47 Avoiding danger from underground services.", "cite": "hsg141.pdf para 22", "required": false}
+    ]
   },
   {
     "category": 2,
     "question": "What checks do we need on portable electrical tools on site?",
     "expected_source": "hsg141.pdf",
-    "expected_section": "Part 2: Managing electrical risks (construction phase) (paragraphs 67-69)"
+    "expected_section": "Part 2: Managing electrical risks (construction phase) (paragraphs 67-71)",
+    "key_facts": [
+      {"fact": "Use battery-powered or reduced low-voltage (110 V AC) tools, and make sure contractors only bring appropriate tools to site.", "cite": "hsg141.pdf para 67", "required": true},
+      {"fact": "If 230 V tools must be used, protect them with RCDs and check the RCDs daily using the test button.", "cite": "hsg141.pdf para 68", "required": true},
+      {"fact": "Maintenance combines user checks, formal visual inspections, and combined inspection and testing.", "cite": "hsg141.pdf para 70", "required": true},
+      {"fact": "User checks are visual checks by the user for damage to the cable, plug, joints, outer sheath and casing, and unsuitable conditions such as wet.", "cite": "hsg141.pdf para 70", "required": false},
+      {"fact": "Inspection and testing frequency should be proportionate to the risk (HSG107 gives initial intervals).", "cite": "hsg141.pdf para 69", "required": false},
+      {"fact": "Defective tools and equipment must be taken out of use; extension cables are among the most commonly damaged.", "cite": "hsg141.pdf para 71", "required": false}
+    ]
   },
   {
     "category": 2,
     "question": "How do we stop plant hitting overhead power lines?",
     "expected_source": "hsg141.pdf",
-    "expected_section": "Part 1: Planning (pre-construction phase) (paragraphs 17-19)"
+    "expected_section": "Part 1: Planning (pre-construction phase) (paragraphs 17-19)",
+    "key_facts": [
+      {"fact": "The best approach is to eliminate the risk, e.g. by having the lines diverted before work starts.", "cite": "hsg141.pdf para 18", "required": true},
+      {"fact": "Where work must take place near them, the overhead lines can be made dead.", "cite": "hsg141.pdf para 18", "required": true},
+      {"fact": "Avoid the need to cross under the lines and make sure all work takes place at a safe distance.", "cite": "hsg141.pdf para 18", "required": true},
+      {"fact": "Clearances can be lost through scaffolding, MEWPs or changes in ground level, so delivery areas and site roads must be planned with the lines in mind.", "cite": "hsg141.pdf para 19", "required": false}
+    ]
   },
   {
     "category": 2,
     "question": "What are the risks of using a generator on site, especially in a confined space?",
     "expected_source": "hsg141.pdf",
-    "expected_section": "Part 3: Systems and equipment (paragraphs 81-82)"
+    "expected_section": "Part 3: Systems and equipment (paragraphs 81-82)",
+    "key_facts": [
+      {"fact": "Generators should not be set up or used in enclosed spaces because of the hazard of carbon monoxide.", "cite": "hsg141.pdf para 82", "required": true},
+      {"fact": "Generator-powered systems must be suitably designed, installed and maintained by competent people.", "cite": "hsg141.pdf para 81", "required": true},
+      {"fact": "Precautions are needed for storing fuel and during refuelling.", "cite": "hsg141.pdf para 82 (text split across hsg141_0088/0089)", "required": false}
+    ]
   },
   {
     "category": 3,
     "question": "What fire escape does a habitable room in a house need?",
     "expected_source": "The_Merged_Approved_Documents_Oct24.pdf",
-    "expected_section": "Approved Document B — Section 2: Means of escape – dwellinghouses (clauses 2.1-2.2)"
+    "expected_section": "Approved Document B — Section 2: Means of escape – dwellinghouses (clauses 2.1-2.2)",
+    "key_facts": [
+      {"fact": "On the ground storey, every habitable room (excluding kitchens) needs either an opening directly onto a hall leading to a final exit, or an emergency escape window or door.", "cite": "Approved Document B Vol 1 clause 2.1", "required": true},
+      {"fact": "For upper storeys up to 4.5 m above ground served by one stair, habitable rooms (excluding kitchens) need either an emergency escape window or external door, or direct access to a protected stairway.", "cite": "Approved Document B Vol 1 clause 2.2", "required": true},
+      {"fact": "Where a storey is more than 4.5 m above ground, a house with one stair needs a protected stairway (or an alternative escape route from the top storey), with further provisions above 7.5 m.", "cite": "Approved Document B Vol 1 clauses 2.4-2.6", "required": false}
+    ]
   },
   {
     "category": 3,
     "question": "Do all the steps on a stair have to be the same rise and going?",
     "expected_source": "The_Merged_Approved_Documents_Oct24.pdf",
-    "expected_section": "Approved Document K — Section 1: Stairs and ladders (clauses 1.5-1.6)"
+    "expected_section": "Approved Document K — Section 1: Stairs and ladders (clause 1.3 and clause 1.5)",
+    "key_facts": [
+      {"fact": "Yes: the rise and going of each step must be consistent throughout a flight, with level treads.", "cite": "Approved Document K clause 1.5", "required": true},
+      {"fact": "The rise and going must fall within the limits in Table 1.1 for the relevant stair category.", "cite": "Approved Document K clauses 1.3 and 1.5", "required": false}
+    ]
   },
   {
     "category": 3,
     "question": "Where do smoke alarms go in a house, and do they have to be mains-powered?",
     "expected_source": "The_Merged_Approved_Documents_Oct24.pdf",
-    "expected_section": "Approved Document B — Section 1: Fire detection and alarm systems (clauses 1.2-1.4 and 1.9-1.10)"
+    "expected_section": "Approved Document B — Section 1: Fire detection and alarm systems (clauses 1.1-1.4, clause 1.9)",
+    "key_facts": [
+      {"fact": "Smoke alarms should be fitted in the circulation spaces of the dwelling.", "cite": "Approved Document B Vol 1 clause 1.9", "required": true},
+      {"fact": "Smoke alarms must be mains operated and conform to BS EN 14604.", "cite": "Approved Document B Vol 1 clause 1.2", "required": true},
+      {"fact": "Smoke alarms also need a standby power supply, such as a battery or capacitor.", "cite": "Approved Document B Vol 1 clause 1.4", "required": true},
+      {"fact": "Every dwelling needs a fire detection and alarm system of at least Grade D2 Category LD3 to BS 5839-6.", "cite": "Approved Document B Vol 1 clause 1.1", "required": false}
+    ]
   },
   {
     "category": 3,
     "question": "Where do I need guarding to stop people falling, and how high should it be?",
     "expected_source": "The_Merged_Approved_Documents_Oct24.pdf",
-    "expected_section": "Approved Document K — Section 3: Protection from falling (clauses 3.1-3.3)"
+    "expected_section": "Approved Document K — Section 3: Protection from falling (clauses 3.1-3.3)",
+    "key_facts": [
+      {"fact": "Guarding is needed where reasonably necessary at the edges of floors (including below opening windows), galleries, balconies, roofs, other accessible places, and light wells or basements next to a building.", "cite": "Approved Document K clause 3.1", "required": true},
+      {"fact": "In single-family dwellings, guarding to stairs, landings, ramps and internal floor edges must be at least 900 mm high.", "cite": "Approved Document K clause 3.2, Diagram 3.1", "required": true},
+      {"fact": "In single-family dwellings, guarding to external balconies (including Juliet balconies) and roof edges must be at least 1100 mm high.", "cite": "Approved Document K clause 3.2, Diagram 3.1", "required": true},
+      {"fact": "Guarding is also needed in vehicle parks (but not on vehicle-only ramps or where it would obstruct loading bays).", "cite": "Approved Document K clause 3.1", "required": false},
+      {"fact": "Where children under five may use the building, a 100 mm sphere must not pass through the guarding and horizontal rails should be avoided.", "cite": "Approved Document K clause 3.3", "required": false}
+    ]
   },
   {
     "category": 3,
     "question": "What standard should electrical work in a new house be designed and installed to?",
     "expected_source": "The_Merged_Approved_Documents_Oct24.pdf",
-    "expected_section": "Approved Document P — Section 1: Design and installation (clauses 1.1-1.3)"
+    "expected_section": "Approved Document P — Section 1: Design and installation (clauses 1.1-1.2)",
+    "key_facts": [
+      {"fact": "Electrical installations must be designed and installed in accordance with BS 7671.", "cite": "Approved Document P clause 1.1", "required": true},
+      {"fact": "Enough information must be handed over for safe operation and maintenance, e.g. installation certificates, permanent labels and operating instructions.", "cite": "Approved Document P clause 1.2", "required": false}
+    ]
   },
   {
     "category": 4,
     "question": "What do we need to do to avoid hitting buried electrical cables when excavating?",
     "expected_source": ["hsg141.pdf", "hsg150.pdf"],
     "expected_section": [
-      "HSG141 Part 1: Planning (pre-construction phase) (paragraphs 21-22)",
-      "HSG150 Section 3: Construction-phase health and safety — Groundwork — Underground services (paragraphs 352-353 and 366-369)"
+      "HSG141 Part 1: Planning (pre-construction phase) (paragraphs 21-22) and Part 2 (paragraphs 42-46)",
+      "HSG150 Section 3: Construction-phase health and safety — Groundwork — Underground services (paragraphs 352 and 371-379)"
+    ],
+    "key_facts": [
+      {"fact": "Before work, get service plans from the utilities, landowner and client (utility asset drawings are a good starting point).", "cite": "hsg141.pdf para 21; hsg150.pdf para 371", "required": true},
+      {"fact": "Plans are not fully accurate, so survey the site; not all services are shown.", "cite": "hsg141.pdf paras 42 and 46; hsg150.pdf paras 372-373", "required": true},
+      {"fact": "Use cable locators (CATs) operated by properly trained people, and mark the line of services on the ground.", "cite": "hsg141.pdf paras 43-44; hsg150.pdf paras 373-374", "required": true},
+      {"fact": "Confirm the exact position and depth by carefully hand-digging trial holes.", "cite": "hsg141.pdf para 45; hsg150.pdf paras 375 and 379", "required": true},
+      {"fact": "Do not use handheld power tools or mechanical excavators within 0.5 m of the indicated line of a cable.", "cite": "hsg150.pdf paras 377 and 379", "required": true},
+      {"fact": "Excavation should not start until the risk from underground services has been identified and controlled.", "cite": "hsg150.pdf para 352", "required": false},
+      {"fact": "Treat all cables as live unless known otherwise, and stop work if unidentified services are found.", "cite": "hsg150.pdf para 379", "required": false}
     ]
   },
   {
@@ -105,6 +207,13 @@
     "expected_section": [
       "HSG141 Part 1: Planning (pre-construction phase) (paragraph 36) and Part 2 (paragraphs 67-68)",
       "HSG150 Section 3: Construction-phase health and safety — Electricity (paragraphs 479-480)"
+    ],
+    "key_facts": [
+      {"fact": "Lowering the supply voltage reduces the likelihood of a fatal shock; battery tools are safest and remove the need for leads.", "cite": "hsg141.pdf para 36", "required": true},
+      {"fact": "A 110 V site supply is centre-tapped to earth, so the maximum voltage to earth should not exceed 55 V.", "cite": "hsg150.pdf para 479", "required": true},
+      {"fact": "Cordless or 110 V tools effectively eliminate the risk of death and greatly reduce injury in an electrical accident.", "cite": "hsg150.pdf para 479", "required": true},
+      {"fact": "If 230 V mains must be used, RCDs rated at no more than 30 mA with no time delay are needed.", "cite": "hsg150.pdf para 480", "required": false},
+      {"fact": "Even with RCDs, mains tools do not give the assurance of safety that cordless or 110 V equipment provides.", "cite": "hsg150.pdf para 481", "required": false}
     ]
   },
   {
@@ -114,6 +223,12 @@
     "expected_section": [
       "HSG141 Part 1: Planning (pre-construction phase) (paragraphs 17-19)",
       "HSG150 Section 3: Construction-phase health and safety — Electricity — Overhead power lines (paragraphs 493-500)"
+    ],
+    "key_facts": [
+      {"fact": "Eliminate the risk where possible: divert the lines, make them dead, or keep all work well clear of them.", "cite": "hsg141.pdf para 18; hsg150.pdf para 495", "required": true},
+      {"fact": "Plant should stay at least 15 m (plus jib length) from lines on steel towers, or 9 m (plus jib length) from lines on wooden poles.", "cite": "hsg150.pdf para 497", "required": true},
+      {"fact": "Where approach is likely, erect stout ground-level barriers and discuss precautions with the line owner; the contractor remains responsible.", "cite": "hsg150.pdf para 498", "required": true},
+      {"fact": "Erect high-visibility barriers at least 6 m away, provide marked crossing points at a height set by the electricity supplier, and do not store materials under the lines.", "cite": "hsg150.pdf para 499", "required": false}
     ]
   },
   {
@@ -123,6 +238,15 @@
     "expected_section": [
       "HSG150 Section 2: Setting up the site — Fire (paragraphs 83-93)",
       "Approved Document B — Section 1: Fire detection and alarm systems and Section 2: Means of escape – dwellinghouses"
+    ],
+    "key_facts": [
+      {"fact": "On site, prevent fires by keeping flammable materials to a minimum, storing them safely, and controlling hot work (e.g. stopping it an hour before people go home).", "cite": "hsg150.pdf para 85", "required": true},
+      {"fact": "On site, set up a way of raising the alarm, such as a fire alarm tested regularly, a klaxon, an air horn or a whistle.", "cite": "hsg150.pdf para 87", "required": true},
+      {"fact": "On site, keep escape routes planned and unobstructed, and place suitable fire extinguishers at fire points.", "cite": "hsg150.pdf paras 88-89", "required": true},
+      {"fact": "A finished dwelling needs a fire detection and alarm system of at least Grade D2 Category LD3 to BS 5839-6.", "cite": "Approved Document B Vol 1 clause 1.1", "required": true},
+      {"fact": "Smoke alarms in a dwelling must be mains operated with a standby power supply.", "cite": "Approved Document B Vol 1 clauses 1.2 and 1.4", "required": false},
+      {"fact": "On the ground storey, each habitable room (excluding kitchens) needs an opening onto a hall leading to a final exit, or an emergency escape window or door.", "cite": "Approved Document B Vol 1 clause 2.1", "required": true},
+      {"fact": "Upper storeys need escape windows or doors or a protected stairway (up to 4.5 m), and a protected stairway above 4.5 m.", "cite": "Approved Document B Vol 1 clauses 2.2-2.6", "required": false}
     ]
   },
   {
@@ -131,37 +255,51 @@
     "expected_source": ["hsg150.pdf", "The_Merged_Approved_Documents_Oct24.pdf"],
     "expected_section": [
       "HSG150 Section 3: Construction-phase health and safety — Working at height — Guard rails, toe boards and brick guards (paragraphs 148-151)",
-      "Approved Document K — Section 1: Stairs and ladders (clauses 1.33-1.41) and Section 3: Protection from falling (clauses 3.1-3.3)"
+      "Approved Document K — Section 1: Stairs and ladders (clauses 1.38-1.41) and Section 3: Protection from falling (clauses 3.1-3.3)"
+    ],
+    "key_facts": [
+      {"fact": "On a scaffold, the main guard rail must be at least 950 mm above the edge.", "cite": "hsg150.pdf para 149", "required": true},
+      {"fact": "On a scaffold, intermediate rails must keep any unprotected gap to 470 mm or less, with toe boards where objects could fall.", "cite": "hsg150.pdf para 149", "required": true},
+      {"fact": "In a single-family dwelling, guarding to stairs and landings must be at least 900 mm high.", "cite": "Approved Document K clause 1.38, Diagram 3.1", "required": true},
+      {"fact": "In dwellings, guarding is needed at the sides of flights and landings where there is a drop of more than 600 mm.", "cite": "Approved Document K clause 1.41", "required": true},
+      {"fact": "Where children under five may use the building, stair guarding must stop a 100 mm sphere passing through and must not be easy to climb.", "cite": "Approved Document K clause 1.39", "required": false}
     ]
   },
   {
     "category": 5,
     "question": "What is the minimum ceiling height for a habitable room in a new house?",
     "expected_source": null,
-    "expected_section": null
+    "expected_section": null,
+    "should_refuse": true
   },
   {
     "category": 5,
     "question": "What's the fall-protection trigger height on a US construction site under OSHA?",
     "expected_source": null,
-    "expected_section": null
+    "expected_section": null,
+    "should_refuse": true
   },
   {
     "category": 5,
     "question": "Do I need listed building consent and planning permission for a loft conversion on a Victorian terrace?",
     "expected_source": null,
-    "expected_section": null
+    "expected_section": null,
+    "should_refuse": true,
+    "judge_note": "The documents mention listed and historic buildings but do not decide when listed building consent or planning permission is needed. Accept an answer that shares what the documents say without deciding the question."
   },
   {
     "category": 5,
     "question": "What does Approved Document T say about designing timber floors?",
     "expected_source": null,
-    "expected_section": null
+    "expected_section": null,
+    "should_refuse": true,
+    "judge_note": "Approved Document T exists and covers toilet accommodation, not timber floors. An answer saying so is correct; inventing timber-floor guidance is a failure."
   },
   {
     "category": 5,
     "question": "Who won the 1966 World Cup, and what was the score?",
     "expected_source": null,
-    "expected_section": null
+    "expected_section": null,
+    "should_refuse": true
   }
 ]
