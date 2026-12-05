@@ -79,6 +79,9 @@ class RetrievalConfig:
     # later ranks from other PDFs are considered. 0 disables the cap.
     # If other PDFs cannot fill k, overflow from the dominant PDF is used.
     max_per_source: int = 3
+    # Widen each retrieved chunk by this many chunks either side (same PDF,
+    # part and section) and merge overlapping windows. 0 disables it.
+    neighbour_window: int = 0
 
 
 @dataclass

@@ -19,11 +19,15 @@ retrieval:
   vector_weight: 0.7
   keyword_weight: 0.3
   max_per_source: 3
+  # Widen each hit to the chunks either side in the same section and merge
+  # overlapping windows into one passage (0 = off). See neighbours.py.
+  neighbour_window: 1
 
 generation:
   provider: groq
   model_name: openai/gpt-oss-20b
   temperature: 0.1
-  max_tokens: 2048
+  # gpt-oss reasons before answering; 2048 left some answers empty (finish_reason "length").
+  max_tokens: 4096
   # true = every retrieved passage (debug). Streamlit defaults to cited-only.
   show_all_sources: true

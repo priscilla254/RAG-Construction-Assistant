@@ -153,3 +153,32 @@ def test_missing_eval_set_does_not_load_the_pipeline(monkeypatch, capsys):
 
     assert generate_answers.main(["does-not-exist.json"]) == 1
     assert "not found" in capsys.readouterr().err
+
+
+def test_an_empty_answer_is_recorded_as_an_error(monkeypatch, tmp_path, capsys):
+    class _EmptyFirst(_FakePipeline):
+        def answer(self, question, show_all_sources=None):
+            result = super().answer(question, show_all_sources)
+            if question.startswith("How high"):
+                result["answer"] = ""
+            return result
+
+    code, saved = _run(monkeypatch, tmp_path, _EmptyFirst())
+
+    assert code == 1
+    assert "empty answer" in saved["answers"][0]["error"]
+    assert "1/2 answered" in capsys.readouterr().out
+
+
+def test_passages_list_every_merged_chunk(monkeypatch, tmp_path):
+    class _Merged(_FakePipeline):
+        def answer(self, question, show_all_sources=None):
+            result = super().answer(question, show_all_sources)
+            result["retrieved_chunks"][0]["chunk_ids"] = ["hsg150_0088", "hsg150_0089"]
+            return result
+
+    _, saved = _run(monkeypatch, tmp_path, _Merged())
+
+    passages = saved["answers"][0]["passages"]
+    assert passages[0]["chunk_ids"] == ["hsg150_0088", "hsg150_0089"]
+    assert passages[1]["chunk_ids"] == ["hsg150_0090"]

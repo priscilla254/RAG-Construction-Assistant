@@ -26,6 +26,7 @@ There is no package install: `scripts/*.py`, `app.py` and `tests/conftest.py` ea
 - **Embedded vs displayed text**: `Chunk.embedding_text` = context prefix (Part/section/clause) + body, used for embedding; `Chunk.text` (body only) is what the LLM sees, so the prefix can't leak into answers as a fake quote. Preserve this split.
 - **Vector store**: collection is tagged with embedding model name and dimension; querying with a different model raises `ModelMismatchError`. `index_corpus` always rebuilds from scratch.
 - **Retrieval** (`HybridRetriever`): reciprocal rank fusion `w_vec/(60+rank_vec) + w_bm25/(60+rank_bm25)`, then `_cap_per_source` walks the global ranking allowing at most `max_per_source` chunks per PDF. If the other PDFs can't fill `k`, it backfills from the skipped chunks in ranking order.
+- **Neighbour expansion** (`neighbours.py`, `retrieval.neighbour_window: 1`): chunks are small and cut at paragraph or clause boundaries, so the best-matching chunk often sits next to the one holding the figures (Q1 retrieves HSG150 paras 150–151; the 950 mm / 470 mm rail heights are in para 149). Each selected hit is widened by one chunk either side within the same PDF, Approved Document part and section, nearest first, while the window stays within 4,000 characters (so the ~2,300-character HSG150 appendix chunks do not pull in neighbours). Windows that overlap or touch merge into one `[n]` passage labelled with the merged paragraph or clause range; it keeps the best hit's `chunk_id` and lists every chunk in `chunk_ids`. The per-PDF cap still counts hits, so a slot freed by merging goes to another PDF; a hit already inside a passage is skipped; backfill hits never extend a passage. Only the passage text changes: chunks, embeddings and `embedding_text` are untouched. `neighbour_window: 0` restores plain `_cap_per_source`. Recall@5 is 0.925 either way (`run_eval.py --neighbour-window 0` to compare); the gain is in the facts the generator sees.
 - **Generation**: system prompt restricts answers to retrieved passages; the source list is built from passage headings (not model output) so document names can't be invented. Merged Approved Documents cite by clause/section rather than page (bound-volume page numbers are meaningless). `show_all_sources` in config is true for debugging; the Streamlit app passes False (cited-only).
 - **App** (`app.py`): pipeline cached with `@st.cache_resource`; includes a test gallery from `eval/eval_set.json`.
 
@@ -52,17 +53,28 @@ Committed results (baselines; do not overwrite). Only the two max-3-per-PDF file
 
 `scripts/generate_answers.py` saves an answer and its passages for every eval question (`eval/answers.json`); `scripts/judge_answers.py` grades them with a judge model from a different family (`eval/judgments.json`). The judge checks each `key_facts` entry against the answer and the passages, grades every cited sentence against the passages it cites, and checks refusals. A missed required fact counts as a retrieval failure if it is not in the passages and a generation failure if it is. `--baseline eval/judgments.json` compares a new run with the baseline below: required facts stated, contradicted facts, refusals and wrongly refused questions are hard floors (exit 1); faithfulness warns on a drop of more than 0.05 (`FAITHFULNESS_WARN_DROP`).
 
-Baseline (`eval/judgments.json`; answers from commit `f17bc2c`, generator `openai/gpt-oss-20b` at temperature 0.1, k=5, max 3 per PDF; judge `qwen/qwen3.8-27b`, prompt version 2):
+Baseline (`eval/judgments.json`; answers from commit `02aeccd` with neighbour expansion (`neighbour_window: 1`), generator `openai/gpt-oss-20b` at temperature 0.1, k=5, max 3 per PDF; judge `qwen/qwen3.8-27b`, prompt version 2). Q10 was regenerated with `max_tokens: 4096` after its first answer came back empty (see the run note in `eval/answers.json`).
 
-| Measure | Score |
-|---|---|
-| Required facts stated | 38/61 (mean coverage 0.681); 10/20 answers fully correct |
-| Contradicted facts | 0 |
-| Missed required facts | 20 retrieval, 3 generation |
-| Refusals | 5/5 negatives refused; 1 answerable question wrongly refused (Q1) |
-| Faithfulness (supported / cited claims) | 0.833 (55/66; 10 partial, 1 unsupported) |
-| Uncited claims | 11; 1 answer with no citations |
+| Measure | Score | Before neighbour expansion |
+|---|---|---|
+| Required facts stated | 45/61 (mean coverage 0.783); 11/20 answers fully correct | 38/61 (0.681); 10/20 |
+| Contradicted facts | 0 | 0 |
+| Missed required facts | 7 retrieval, 9 generation | 20 retrieval, 3 generation |
+| Refusals | 5/5 negatives refused; no answerable question refused | 5/5; Q1 wrongly refused |
+| Faithfulness (supported / cited claims) | 0.883 (83/94; 9 partial, 2 unsupported) | 0.833 (55/66) |
+| Uncited claims | 9; every answer cites | 11; 1 answer with no citations |
 
-Judge validation (`eval/hand_labels.csv`, `scripts/analyse_labels.py`): 105 verdicts sampled by stratum and labelled blind. The labels were written by Claude acting as a domain expert using only the three source documents, not by a person. Agreement with the judge, as Cohen's kappa: refusals 1.0, fact in answer 0.90, fact in passages 0.95, sentence grades 0.79. Facts, refusals and the retrieval/generation split can be trusted. Faithfulness is approximate: re-estimated from the labels it is about 0.77, with a wide margin, because the judge's "supported" verdicts are sometimes too generous.
+The 7 retrieval misses are Q20 (all 4: a two-topic question whose scaffold guard-rail paragraphs never rank), Q19's two Approved Document B facts, and Q7's cable locators. Most remaining misses are now the generator leaving out facts that are in its passages (Q1 gives only the 950 mm rail height although the 470 mm gap and toe boards are in passage 2).
 
-Caveats: the scores come from one generation run, and the judge's verdicts vary a little between runs even at temperature 0. The truncated HSG141 paragraph 82 chunk costs Q10 marks it may not deserve.
+Judge validation (`eval/hand_labels.csv`, `scripts/analyse_labels.py`): 103 verdicts from this run, sampled by stratum (every partial, unsupported and uncited sentence) and labelled blind. The labels were written by Claude acting as a domain expert using only the three source documents, not by a person. Agreement with the judge, as Cohen's kappa:
+
+| Check | Agreement | Kappa | Previous run (105 rows) |
+|---|---|---|---|
+| Refusal | 25/25 | 1.0 | 1.0 |
+| Fact in answer | 38/40 | 0.90 | 0.90 |
+| Fact in passages | 38/40 | 0.86 | 0.95 |
+| Sentence grade | 29/38 (87.7% weighted) | 0.67 | 0.79 |
+
+Facts, refusals and the retrieval/generation split can be trusted. Re-estimated from the labels, facts stated is about 51 of 91 (judge 57) and faithfulness about 0.86 (judge 0.883), so the judge is slightly generous on both. Sentence grades are the weakest check: the judge's "partial" was right only 4 of 9 times, and 5 of the 9 sentence disagreements are on Q10, whose generator passage is the garbled HSG141 paragraph 82-87 chunk. The judge also missed the most serious error in the run: Q10's answer says generators in confined spaces need ventilation and air testing, where HSG141 para 82 says not to use them in enclosed spaces at all (judge: stated; hand: contradicted). The labels for the previous run are in git history (`261db19`).
+
+Caveats: the scores come from one generation run, and the judge's verdicts vary a little between runs even at temperature 0. The garbled HSG141 paragraph 82-87 chunk (two columns merged) confuses both the generator and the judge on Q10.

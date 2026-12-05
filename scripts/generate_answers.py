@@ -104,6 +104,9 @@ def _answer_row(pipeline, index: int, item: dict) -> dict:
             time.sleep(wait)
 
     answer = result["answer"]
+    if not answer.strip():
+        # gpt-oss can spend its whole max_tokens on reasoning and return nothing.
+        row["error"] = "empty answer (the model may have hit generation.max_tokens)"
     row["answer"] = answer
     row["cited"] = sorted(citation_numbers(answer))
     # Same numbering the generator used, so [n] in the answer maps to passage n.
@@ -111,6 +114,8 @@ def _answer_row(pipeline, index: int, item: dict) -> dict:
         {
             "n": n,
             "chunk_id": chunk.get("chunk_id", ""),
+            # Every chunk merged into this passage (neighbour expansion).
+            "chunk_ids": chunk.get("chunk_ids") or [chunk.get("chunk_id", "")],
             "source_doc": chunk.get("source_doc", ""),
             "label": passage_label(chunk),
             "text": chunk.get("text", ""),
@@ -130,6 +135,7 @@ def _run_info(config: Config, eval_path: Path) -> dict:
         "embedding_model": config.embedding.model_name,
         "k": config.retrieval.k,
         "max_per_source": config.retrieval.max_per_source,
+        "neighbour_window": config.retrieval.neighbour_window,
     }
 
 

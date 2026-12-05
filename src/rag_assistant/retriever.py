@@ -14,6 +14,10 @@ PDF may contribute to the top-k, so a later hit from a second PDF can
 replace a 4th chunk from a monopolising source. If other PDFs cannot
 fill k, the skipped overflow is used so a single relevant PDF still
 returns k chunks.
+
+With neighbour_window > 0 (config: retrieval.neighbour_window) each chosen
+hit is widened to the chunks either side of it in the same section, and
+overlapping windows are merged into one passage; see neighbours.py.
 """
 
 from __future__ import annotations
@@ -22,6 +26,7 @@ from rag_assistant.chunker import load_chunks
 from rag_assistant.config import Config
 from rag_assistant.embedder import Embedder
 from rag_assistant.keyword_search import KeywordSearch
+from rag_assistant.neighbours import ChunkIndex, select_passages
 from rag_assistant.vector_store import VectorStore
 
 RRF_K = 60
@@ -61,6 +66,8 @@ class HybridRetriever:
         vector_weight: float,
         keyword_weight: float,
         max_per_source: int = 3,
+        neighbour_window: int = 0,
+        chunk_index: ChunkIndex | None = None,
     ) -> None:
         self.vector_store = vector_store
         self.keyword_search = keyword_search
@@ -69,6 +76,11 @@ class HybridRetriever:
         self.vector_weight = vector_weight
         self.keyword_weight = keyword_weight
         self.max_per_source = max_per_source
+        self.neighbour_window = neighbour_window
+        if chunk_index is None and neighbour_window > 0:
+            chunks = getattr(keyword_search, "chunks", None)
+            chunk_index = ChunkIndex(chunks) if chunks else None
+        self.chunk_index = chunk_index
 
     @classmethod
     def from_config(
@@ -86,6 +98,7 @@ class HybridRetriever:
             vector_weight=config.retrieval.vector_weight,
             keyword_weight=config.retrieval.keyword_weight,
             max_per_source=config.retrieval.max_per_source,
+            neighbour_window=config.retrieval.neighbour_window,
         )
 
     @classmethod
@@ -135,6 +148,14 @@ class HybridRetriever:
             row = dict(hit)
             row["rrf_score"] = rrf_score
             ranked.append(row)
+        if self.neighbour_window > 0 and self.chunk_index is not None:
+            return select_passages(
+                ranked,
+                top_k,
+                self.max_per_source,
+                self.chunk_index,
+                self.neighbour_window,
+            )
         return _cap_per_source(ranked, top_k, self.max_per_source)
 
 

@@ -37,6 +37,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Top-k to retrieve (default: retrieval.k in config.yaml)",
     )
     parser.add_argument(
+        "--neighbour-window",
+        type=int,
+        default=None,
+        metavar="N",
+        help="Override retrieval.neighbour_window (0 = no neighbour expansion)",
+    )
+    parser.add_argument(
         "--output",
         default=str(DEFAULT_OUTPUT),
         metavar="PATH",
@@ -51,6 +58,8 @@ def main(argv: list[str] | None = None) -> int:
 
     config = Config.from_yaml(ROOT / "config.yaml")
     k = args.k if args.k is not None else config.retrieval.k
+    if args.neighbour_window is not None:
+        config.retrieval.neighbour_window = args.neighbour_window
     print(f"Loading retriever (k={k})...", flush=True)
     evaluator = Evaluator(_retriever(config), k=k)
     result = evaluator.run(eval_path)
