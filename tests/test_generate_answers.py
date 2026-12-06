@@ -104,6 +104,7 @@ def test_records_the_run_settings(monkeypatch, tmp_path):
     assert run["generation_model"]
     assert run["k"] >= 1
     assert "max_per_source" in run
+    assert len(run["prompt_sha"]) == 12
     assert run["generated_at"]
 
 
@@ -182,3 +183,66 @@ def test_passages_list_every_merged_chunk(monkeypatch, tmp_path):
     passages = saved["answers"][0]["passages"]
     assert passages[0]["chunk_ids"] == ["hsg150_0088", "hsg150_0089"]
     assert passages[1]["chunk_ids"] == ["hsg150_0090"]
+
+
+def _rerun(monkeypatch, tmp_path, pipeline, *extra) -> tuple[int, dict]:
+    monkeypatch.setattr(generate_answers, "_pipeline", lambda config: pipeline)
+    output = tmp_path / "answers.json"
+    code = generate_answers.main(
+        [str(tmp_path / "eval_set.json"), "--output", str(output), *extra]
+    )
+    return code, json.loads(output.read_text(encoding="utf-8"))
+
+
+def test_resume_only_redoes_the_questions_that_errored(monkeypatch, tmp_path, capsys):
+    first = _FakePipeline(fail_on="Who won the 1966 World Cup?")
+    code, saved = _run(monkeypatch, tmp_path, first)
+    assert code == 1 and saved["answers"][1]["error"]
+
+    second = _FakePipeline()
+    code, saved = _rerun(monkeypatch, tmp_path, second, "--resume")
+
+    assert code == 0
+    assert [call[0] for call in second.calls] == ["Who won the 1966 World Cup?"]
+    assert all(row["error"] is None for row in saved["answers"])
+    assert saved["run"]["resumed_at"]
+    assert "keeping 1 answered, redoing 1" in capsys.readouterr().out
+
+
+def test_resume_reapplies_the_marker_clean_up_to_kept_answers(monkeypatch, tmp_path):
+    _run(monkeypatch, tmp_path, _FakePipeline(fail_on="Who won the 1966 World Cup?"))
+    output = tmp_path / "answers.json"
+    saved = json.loads(output.read_text(encoding="utf-8"))
+    saved["answers"][0]["answer"] = "At least 950 mm [1]149, [1]"
+    output.write_text(json.dumps(saved), encoding="utf-8")
+
+    _, saved = _rerun(monkeypatch, tmp_path, _FakePipeline(), "--resume")
+
+    assert saved["answers"][0]["answer"] == "At least 950 mm [1]"
+    assert saved["answers"][0]["cited"] == [1]
+
+
+def test_resume_refuses_when_the_prompt_or_settings_changed(monkeypatch, tmp_path, capsys):
+    _run(monkeypatch, tmp_path, _FakePipeline(fail_on="Who won the 1966 World Cup?"))
+    output = tmp_path / "answers.json"
+    saved = json.loads(output.read_text(encoding="utf-8"))
+    saved["run"]["prompt_sha"] = "older"
+    output.write_text(json.dumps(saved), encoding="utf-8")
+    pipeline = _FakePipeline()
+
+    code, _ = _rerun(monkeypatch, tmp_path, pipeline, "--resume")
+
+    assert code == 1 and pipeline.calls == []
+    assert "prompt_sha" in capsys.readouterr().err
+
+
+def test_resume_needs_an_earlier_run(monkeypatch, tmp_path, capsys):
+    (tmp_path / "eval_set.json").write_text(EVAL_SET, encoding="utf-8")
+
+    monkeypatch.setattr(generate_answers, "_pipeline", lambda config: _FakePipeline())
+    code = generate_answers.main(
+        [str(tmp_path / "eval_set.json"), "--output", str(tmp_path / "none.json"), "--resume"]
+    )
+
+    assert code == 1
+    assert "does not exist" in capsys.readouterr().err

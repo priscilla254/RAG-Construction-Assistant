@@ -7,6 +7,7 @@ from rag_assistant.generator import (
     Generator,
     _format_passages,
     _format_source_list,
+    strip_copied_numbers,
 )
 
 
@@ -79,6 +80,32 @@ def test_prompt_requires_context_only_answers_and_per_claim_citations():
     assert "IEEE-style" in collapsed
     assert "Do not collect markers into a list at the end" in collapsed
     assert "Do not write a Sources section" in collapsed
+
+
+def test_copied_paragraph_numbers_after_markers_are_stripped():
+    text = "Appointed person [4] 95\nArrangements [1]68  \nChecks [2]485-486\nRise [1] 1.5"
+    assert strip_copied_numbers(text) == (
+        "Appointed person [4]\nArrangements [1]  \nChecks [2]\nRise [1]"
+    )
+    # Glued mid-line numbers and the repeated marker they leave behind.
+    assert strip_copied_numbers("at least 950 mm high. [2]149, [2]\nNext") == (
+        "at least 950 mm high. [2]\nNext"
+    )
+    assert strip_copied_numbers("Ties [1]68; checks [3][3].") == "Ties [1]; checks [3]."
+    # A spaced number mid-line may be a real figure, so it is left alone.
+    assert strip_copied_numbers("High [1] 5, 6 or 7 m apply [2].") == (
+        "High [1] 5, 6 or 7 m apply [2]."
+    )
+    assert strip_copied_numbers("Different passages [1][2].") == "Different passages [1][2]."
+
+
+def test_generate_strips_copied_numbers_from_the_answer():
+    fake = _FakeClient()
+    fake.chat.completions.create = lambda **kwargs: SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content="At least 950 mm. [1] 149"))]
+    )
+    answer = Generator(_config(), client=fake).generate("q", [{"text": "950 mm", "title": "T"}])
+    assert answer.startswith("At least 950 mm. [1]\n")
 
 
 def test_generate_uses_display_text_not_a_context_prefix_field():

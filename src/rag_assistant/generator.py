@@ -39,6 +39,24 @@ Rules:
 - This is guidance from the source documents, not legal advice.
 """
 
+# Paragraph or clause numbers the model copies after a marker.
+_NUMBER = r"\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?"
+# Glued to the marker, before punctuation, another marker or the line end:
+# "[1]68", "[2]485-486", "[2]149, [2]".
+_GLUED_NUMBER_RE = re.compile(r"(\[\d+\])" + _NUMBER + r"(?=[ \t]*(?:[,;.]|\[|\n|$))")
+# After a space, only at the line end ("[4] 95", "[1] 1.5"); mid-line it may be
+# the start of a real figure ("[1] 5, 6 or 7 m").
+_SPACED_NUMBER_RE = re.compile(r"(\[\d+\])[ \t]+" + _NUMBER + r"(?=[ \t]*(?:\n|$))")
+# The same marker repeated: "[2], [2]" or "[2][2]".
+_REPEATED_MARKER_RE = re.compile(r"(\[(\d+)\])(?:[ \t]*,?[ \t]*\[\2\])+")
+
+
+def strip_copied_numbers(text: str) -> str:
+    """Drop paragraph numbers copied after [n] markers, then repeated markers."""
+    text = _GLUED_NUMBER_RE.sub(r"\1", text)
+    text = _SPACED_NUMBER_RE.sub(r"\1", text)
+    return _REPEATED_MARKER_RE.sub(r"\1", text)
+
 MISSING_CONTEXT = (
     "I do not have retrieved passages for this question, so I cannot "
     "answer from the construction documents."
@@ -99,6 +117,7 @@ class Generator:
         text = self._complete(messages)
         if not text:
             text = self._complete(messages)
+        text = strip_copied_numbers(text)
         include_all = (
             self.config.show_all_sources
             if show_all_sources is None

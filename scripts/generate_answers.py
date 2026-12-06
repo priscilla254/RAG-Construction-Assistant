@@ -2,11 +2,16 @@
 
 The judge scores this file instead of calling the pipeline itself, so a judge
 re-run costs no generation calls and always grades the same answers.
+
+--resume keeps the answered questions from an earlier run to the same output
+file and only asks again for the ones that errored (e.g. after Groq's daily
+token limit). It refuses if the run settings or the prompt have changed.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -18,7 +23,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from rag_assistant.config import Config  # noqa: E402
-from rag_assistant.generator import cited_passages, citation_numbers, passage_label  # noqa: E402
+from rag_assistant.generator import (  # noqa: E402
+    SYSTEM_PROMPT,
+    cited_passages,
+    citation_numbers,
+    passage_label,
+    strip_copied_numbers,
+)
 from rag_assistant.pipeline import RetrievalPipeline  # noqa: E402
 
 DEFAULT_EVAL_SET = ROOT / "eval" / "eval_set.json"
@@ -26,6 +37,8 @@ DEFAULT_OUTPUT = ROOT / "eval" / "answers.json"
 # Groq's free tier allows ~8k tokens a minute and one question uses ~3k, so a
 # batch run hits the limit; the client's own retries give up too early.
 RATE_LIMIT_WAITS = (20, 40, 60)
+# Run-info keys that may differ between a run and its resumption.
+_RUN_KEYS_ALLOWED_TO_DIFFER = {"generated_at", "git_commit", "resumed_at"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -44,6 +57,11 @@ def main(argv: list[str] | None = None) -> int:
         metavar="PATH",
         help="JSON answers path (default: eval/answers.json)",
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Keep answered questions already in --output; only redo the ones that errored",
+    )
     args = parser.parse_args(argv)
 
     eval_path = Path(args.eval_set)
@@ -58,12 +76,24 @@ def main(argv: list[str] | None = None) -> int:
         f"(k={config.retrieval.k})...",
         flush=True,
     )
-    pipeline = _pipeline(config)
     output_path = Path(args.output)
-    report = {"run": _run_info(config, eval_path), "answers": []}
+    run = _run_info(config, eval_path)
+    kept: dict[int, dict] = {}
+    if args.resume:
+        try:
+            run, kept = _resumable(output_path, run, items)
+        except ValueError as error:
+            print(f"Cannot resume: {error}", file=sys.stderr)
+            return 1
+        print(f"Resuming: keeping {len(kept)} answered, redoing {len(items) - len(kept)}.")
+    pipeline = _pipeline(config) if len(kept) < len(items) else None
+    report = {"run": run, "answers": []}
 
     failures = 0
     for index, item in enumerate(items, start=1):
+        if index in kept:
+            report["answers"].append(kept[index])
+            continue
         row = _answer_row(pipeline, index, item)
         report["answers"].append(row)
         _write_report(report, output_path)
@@ -125,6 +155,37 @@ def _answer_row(pipeline, index: int, item: dict) -> dict:
     return row
 
 
+def _resumable(path: Path, run: dict, items: list[dict]) -> tuple[dict, dict[int, dict]]:
+    """Earlier run info and its answered rows, if they can be reused."""
+    if not path.is_file():
+        raise ValueError(f"{path} does not exist")
+    earlier = json.loads(path.read_text(encoding="utf-8"))
+    old_run = earlier.get("run", {})
+    changed = sorted(
+        key
+        for key in (set(run) | set(old_run)) - _RUN_KEYS_ALLOWED_TO_DIFFER
+        if run.get(key) != old_run.get(key)
+    )
+    if changed:
+        raise ValueError(f"run settings changed ({', '.join(changed)}); start a fresh run")
+    kept = {}
+    for row in earlier.get("answers", []):
+        index = row.get("id")
+        if (
+            isinstance(index, int)
+            and 1 <= index <= len(items)
+            and row.get("question") == items[index - 1].get("question")
+            and not row.get("error")
+        ):
+            # Re-apply the marker clean-up in case it changed since the row was saved.
+            row["answer"] = strip_copied_numbers(row["answer"])
+            row["cited"] = sorted(citation_numbers(row["answer"]))
+            kept[index] = row
+    resumed = dict(old_run)
+    resumed["resumed_at"] = run["generated_at"]
+    return resumed, kept
+
+
 def _run_info(config: Config, eval_path: Path) -> dict:
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -136,6 +197,9 @@ def _run_info(config: Config, eval_path: Path) -> dict:
         "k": config.retrieval.k,
         "max_per_source": config.retrieval.max_per_source,
         "neighbour_window": config.retrieval.neighbour_window,
+        "max_tokens": config.generation.max_tokens,
+        # The prompt is not in the git commit until it is committed.
+        "prompt_sha": hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:12],
     }
 
 
