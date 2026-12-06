@@ -198,6 +198,7 @@ def _run_info(config: Config, eval_path: Path) -> dict:
         "max_per_source": config.retrieval.max_per_source,
         "neighbour_window": config.retrieval.neighbour_window,
         "max_tokens": config.generation.max_tokens,
+        "request_token_limit": config.generation.request_token_limit,
         # The prompt is not in the git commit until it is committed.
         "prompt_sha": hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:12],
     }

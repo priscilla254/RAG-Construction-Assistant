@@ -42,5 +42,6 @@ python scripts/run_embedding.py   # -> data/chroma_db (full rebuild)
 - `.env` overrides `.streamlit/secrets.toml`.
 - `show_all_sources` is true in `config.yaml`, but the app passes False.
 - `spot_check_*.py` and `validate_chunks.py` are manual inspection scripts, not tests.
+- Groq free tier: prompt + `max_tokens` must fit 8000 tokens per request (`generation.request_token_limit` lowers `max_tokens` to fit), and `gpt-oss-20b` allows 200k tokens a day, about one full answer run. If a run stops on the daily limit, finish it later with `generate_answers.py --resume`.
 
 Design detail (modules, chunking, retrieval formula, eval baselines): [docs/architecture.md](docs/architecture.md).

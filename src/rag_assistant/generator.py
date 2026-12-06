@@ -10,6 +10,7 @@ cannot be invented.
 
 from __future__ import annotations
 
+import math
 import os
 import re
 
@@ -56,6 +57,29 @@ def strip_copied_numbers(text: str) -> str:
     text = _GLUED_NUMBER_RE.sub(r"\1", text)
     text = _SPACED_NUMBER_RE.sub(r"\1", text)
     return _REPEATED_MARKER_RE.sub(r"\1", text)
+
+
+# Measured on Groq for this corpus: ~3.6 characters per token. 3.5 errs on
+# the side of overestimating the prompt, so the request stays under the cap.
+CHARS_PER_TOKEN = 3.5
+# Per-message overhead in the chat format.
+TOKENS_PER_MESSAGE = 4
+# Never ask for fewer answer tokens than this: gpt-oss reasons first.
+MIN_ANSWER_TOKENS = 1024
+
+
+def estimate_prompt_tokens(messages: list[dict]) -> int:
+    """Rough token count of a chat prompt, rounded up."""
+    chars = sum(len(message.get("content") or "") for message in messages)
+    return math.ceil(chars / CHARS_PER_TOKEN) + TOKENS_PER_MESSAGE * len(messages)
+
+
+def answer_token_budget(messages: list[dict], max_tokens: int, request_limit: int) -> int:
+    """max_tokens, lowered so prompt + max_tokens fits the provider's per-request cap."""
+    if request_limit <= 0:
+        return max_tokens
+    room = request_limit - estimate_prompt_tokens(messages)
+    return max(MIN_ANSWER_TOKENS, min(max_tokens, room))
 
 MISSING_CONTEXT = (
     "I do not have retrieved passages for this question, so I cannot "
@@ -136,7 +160,9 @@ class Generator:
         completion = self.client.chat.completions.create(
             model=self.config.model_name,
             temperature=self.config.temperature,
-            max_tokens=self.config.max_tokens,
+            max_tokens=answer_token_budget(
+                messages, self.config.max_tokens, self.config.request_token_limit
+            ),
             messages=messages,
         )
         return (completion.choices[0].message.content or "").strip()

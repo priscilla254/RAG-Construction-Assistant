@@ -29,5 +29,9 @@ generation:
   temperature: 0.1
   # gpt-oss reasons before answering; 2048 left some answers empty (finish_reason "length").
   max_tokens: 4096
+  # Groq free tier rejects a request whose prompt + max_tokens exceeds the
+  # 8000 tokens-per-minute limit (413), so max_tokens is lowered per request
+  # to fit. 0 = no cap (paid tiers).
+  request_token_limit: 8000
   # true = every retrieved passage (debug). Streamlit defaults to cited-only.
   show_all_sources: true

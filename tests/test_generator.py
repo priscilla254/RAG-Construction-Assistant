@@ -272,3 +272,30 @@ def test_generate_honours_show_all_sources_override():
     assert "[2] Approved Document B — clause 3.15" not in cited_only
     assert "[1] Approved Document B — clause 2.1" in cited_only
     assert "p.95" not in all_sources
+
+
+def test_answer_budget_fits_prompt_and_answer_under_the_request_cap():
+    from rag_assistant.generator import answer_token_budget, estimate_prompt_tokens
+
+    small = [{"role": "user", "content": "x" * 350}]  # ~100 tokens
+    large = [{"role": "user", "content": "x" * 15_881}]  # Q22: Groq counted ~4,363
+
+    assert answer_token_budget(small, 4096, 8000) == 4096
+    assert estimate_prompt_tokens(large) >= 4363  # errs high
+    assert estimate_prompt_tokens(large) + answer_token_budget(large, 4096, 8000) <= 8000
+    # No cap configured: max_tokens is used as is.
+    assert answer_token_budget(large, 4096, 0) == 4096
+    # A prompt that leaves almost no room still asks for the minimum.
+    assert answer_token_budget([{"content": "x" * 27_000}], 4096, 8000) == 1024
+
+
+def test_generate_lowers_max_tokens_for_a_long_prompt():
+    fake = _FakeClient()
+    config = _config()
+    config.max_tokens, config.request_token_limit = 4096, 8000
+    chunks = [{"text": "Guard rails. " * 1200, "title": "HSG150"}]  # ~15,600 chars
+
+    Generator(config, client=fake).generate("How high?", chunks)
+
+    sent = fake.chat.completions.last_kwargs["max_tokens"]
+    assert 1024 <= sent < 4096

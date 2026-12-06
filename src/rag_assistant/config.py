@@ -90,6 +90,10 @@ class GenerationConfig:
     model_name: str = "openai/gpt-oss-20b"
     temperature: float = 0.1
     max_tokens: int = 2048
+    # Provider cap on prompt + max_tokens per request (Groq free tier: the
+    # 8000 tokens-per-minute limit). max_tokens is lowered per request to fit
+    # under it. 0 disables the cap.
+    request_token_limit: int = 0
     # True: list every retrieved passage (debug). False: cited [n] only (demo).
     show_all_sources: bool = True
 
