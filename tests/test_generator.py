@@ -68,18 +68,24 @@ def test_generate_sends_question_and_passages_to_groq():
     assert "[1]" in user
     assert "HSG150" in user
     assert "only the passages above" in user
-    assert "end of each sentence" in user
-    assert "Do not write document names or a source list" in user
 
 
 def test_prompt_requires_context_only_answers_and_per_claim_citations():
-    assert "Answer ONLY from the numbered passages" in SYSTEM_PROMPT
-    assert "Every claim must cite the passage" in SYSTEM_PROMPT
-    assert "Do not use prior knowledge" in SYSTEM_PROMPT
     collapsed = " ".join(SYSTEM_PROMPT.split())
-    assert "IEEE-style" in collapsed
+    assert "Answer ONLY from the numbered passages" in collapsed
+    assert "Do not use prior knowledge" in collapsed
+    assert "IEEE-style [n]" in collapsed
     assert "Do not collect markers into a list at the end" in collapsed
-    assert "Do not write a Sources section" in collapsed
+    assert "no Sources section" in collapsed
+
+
+def test_prompt_asks_for_complete_scoped_answers_and_clean_refusals():
+    collapsed = " ".join(SYSTEM_PROMPT.split())
+    assert "Do not stop at the headline figure" in collapsed
+    assert "answer each part" in collapsed
+    assert "Do not widen it" in collapsed
+    assert "If a passage says not to do something, say so plainly" in collapsed
+    assert "with no [n] markers" in collapsed
 
 
 def test_copied_paragraph_numbers_after_markers_are_stripped():

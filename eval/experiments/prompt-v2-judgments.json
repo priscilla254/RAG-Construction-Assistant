@@ -1,0 +1,2662 @@
+{
+  "run": {
+    "judged_at": "2026-12-06T12:56:17+00:00",
+    "judge_model": "qwen/qwen3.8-27b",
+    "prompt_version": "2",
+    "answers_file": "eval\\answers-new.json",
+    "answers_run": {
+      "generated_at": "2026-12-05T18:30:26+00:00",
+      "git_commit": "ec62b2a",
+      "eval_set": "C:\\Users\\prisc\\OneDrive\\Desktop\\Projects\\RAG construction assistant\\eval\\eval_set.json",
+      "generation_model": "openai/gpt-oss-20b",
+      "temperature": 0.1,
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "k": 5,
+      "max_per_source": 3,
+      "neighbour_window": 1,
+      "max_tokens": 4096,
+      "prompt_sha": "f551d01033db",
+      "resumed_at": "2026-12-06T12:45:19+00:00"
+    }
+  },
+  "summary": {
+    "judged": 22,
+    "errors": 3,
+    "answerable": 18,
+    "correct": 13,
+    "mean_required_coverage": 0.844,
+    "required_facts_stated": 42,
+    "required_facts_total": 53,
+    "contradicted_facts": 0,
+    "missed_required_retrieval": 5,
+    "missed_required_generation": 6,
+    "wrongly_refused": 0,
+    "answers_without_citations": 2,
+    "out_of_range_citations": 0,
+    "cited_claims": 103,
+    "supported_claims": 87,
+    "partial_claims": 16,
+    "unsupported_claims": 0,
+    "uncited_claims": 9,
+    "faithfulness": 0.845,
+    "negatives": 4,
+    "refusals_correct": 4,
+    "unverified_quotes": 19
+  },
+  "judgments": [
+    {
+      "id": 1,
+      "question": "How high do scaffold guard rails need to be?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 2,
+      "cited_claims": 1,
+      "supported": 1,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 1,
+      "sentences": [
+        {
+          "text": "Scaffold guard rails must be at least **950 mm high** above any edge from which people could fall.",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "Matches passage 2 requirement for main guard rail height."
+        },
+        {
+          "text": "Barriers other than guard rails and toe boards must also be at least **950 mm high** to provide equivalent protection [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 2 requirement for alternative barriers."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 1,
+      "required_total": 3,
+      "required_coverage": 0.333,
+      "optional_stated": 1,
+      "optional_total": 2,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "The main guard rail must be at least 950 mm above any edge people could fall from.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Scaffold guard rails must be at least 950 mm high above any edge from which people could fall.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "a main guard rail at least 950 mm above any edge from which people are liable to fall",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Intermediate guard rails (or suitable alternatives) are needed so the unprotected gap does not exceed 470 mm.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "unprotected gap does not exceed 470 mm",
+          "passage_quote_found": true,
+          "failure": "generation"
+        },
+        {
+          "fact": "Toe boards (and brick guards) are needed where objects could roll or be kicked off the edge of the platform.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "a toe board and brick guards where there is a risk of objects rolling",
+          "passage_quote_found": true,
+          "failure": "generation"
+        },
+        {
+          "fact": "Other barriers can be used instead if they are at least 950 mm high, secure and give equivalent protection.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "Barriers other than guard rails and toe boards must also be at least 950 mm high to provide equivalent protection.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "Barriers other than guard rails and toe boards can be used, so long as they are at least 950 mm high",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Brick guards stop materials falling but do not protect people from falling, so they are used in addition to guard rails and toe boards.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "Brick guards are designed to prevent falls of material... not intended to protect against people falling",
+          "passage_quote_found": false,
+          "failure": null
+        }
+      ],
+      "correct": false,
+      "judge_calls": 1,
+      "input_hash": "5b41c6da7a155b31"
+    },
+    {
+      "id": 2,
+      "question": "When do I have to notify HSE about a construction site?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 5,
+      "cited_claims": 5,
+      "supported": 5,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "You must notify HSE in writing before construction starts if the work is expected to last longer than 30 days or involve more than 500 person‑days of construction work [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 requirements for duration and person-days."
+        },
+        {
+          "text": "The notification should be sent to the HSE office nearest to the proposed site [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 instruction on where to send notification."
+        },
+        {
+          "text": "If CDM applies to the work, the planning supervisor is responsible for the notification and must update it as information becomes available, such as when the principal contractor is appointed [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 responsibility and update requirement for CDM."
+        },
+        {
+          "text": "Where CDM does not apply, the contractors are responsible for notifying HSE [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 responsibility for non-CDM projects."
+        },
+        {
+          "text": "A copy of the notification details should be displayed at a place on site where it can be easily read [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 requirement to display notification details."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 3,
+      "required_total": 3,
+      "required_coverage": 1.0,
+      "optional_stated": 1,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "HSE must be notified in writing before construction work starts.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "notify HSE in writing before construction starts",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "HSE should be notified in writing before construction starts",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Notification is needed if the work is expected to last longer than 30 days.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "last longer than 30 days",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "last longer than 30 days",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Notification is needed if the work is expected to involve more than 500 person days.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "involve more than 500 person‑days",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "involve more than 500 person days",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Form 10 can be used but is not mandatory, and a copy of the notification should be displayed on site.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "copy of the notification details should be displayed",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "copy of the notification details should be displayed",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "1e77d0c5c32a2195"
+    },
+    {
+      "id": 3,
+      "question": "Do we have to provide drinking water on site, and how?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": true,
+      "claims": 4,
+      "cited_claims": 0,
+      "supported": 0,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 4,
+      "sentences": [
+        {
+          "text": "A supply of drinking water must be provided on the site.",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "No citation provided in sentence."
+        },
+        {
+          "text": "The best option is a tap directly from the mains; if this is not possible, bottles or tanks of water may be used for storage.",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "No citation provided in sentence."
+        },
+        {
+          "text": "If water is stored, it must be protected from possible contamination and changed often enough to prevent it from becoming stale or contaminated.",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "No citation provided in sentence."
+        },
+        {
+          "text": "Cups or other drinking vessels should be available at the water tap, unless the water is supplied as an upward jet that can be drunk from easily.",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "No citation provided in sentence."
+        }
+      ],
+      "faithfulness": null,
+      "required_stated": 2,
+      "required_total": 2,
+      "required_coverage": 1.0,
+      "optional_stated": 1,
+      "optional_total": 2,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "A supply of drinking water must be provided, ideally from a tap direct from the mains.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "A supply of drinking water must be provided on the site.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "Make sure there is a supply of drinking water.",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Water stored in bottles or tanks must be protected from contamination and changed often enough to stop it going stale.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "If water is stored, it must be protected from possible contamination and changed often enough to prevent it from becoming stale or contaminated.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "protected from possible contamination and changed often enough to prevent it from becoming stale",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "The drinking water tap must be clearly marked where it could be confused with water or liquids not fit to drink.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "The tap should be clearly marked if it is possible to confuse",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Cups or other drinking vessels should be provided at the tap unless the water comes as an upward jet, such as a drinking fountain.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "Cups or other drinking vessels should be available at the water tap, unless the water is supplied as an upward jet that can be drunk from easily.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "Cups or other drinking vessels should be available at the water tap",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "ade3954fcd7ccf7b"
+    },
+    {
+      "id": 4,
+      "question": "What is an appointed person for first aid, and when do we need one?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 5,
+      "cited_claims": 5,
+      "supported": 5,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "An appointed person is someone you choose to take charge when someone is injured or falls ill and who will telephone for an ambulance if one is required; an appointed person should not attempt to give first aid for which they have not been trained [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 95 definition and training restriction exactly."
+        },
+        {
+          "text": "For all sites, the minimum provision requires an appointed person to take charge of first‑aid arrangements [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 94 minimum provision requirement."
+        },
+        {
+          "text": "If fewer than five workers are employed at any location, at least one appointed person is required [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 96 table for fewer than five workers."
+        },
+        {
+          "text": "If 5 to 50 workers are employed at any location, at least one first aider is required (the appointed person may also be a first aider) [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 96 table and first aider role description."
+        },
+        {
+          "text": "First‑aid arrangements, including the appointed person, must cover shift working, night and weekend working where this is carried out [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 97 requirement for shift/night/weekend cover."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 4,
+      "required_total": 4,
+      "required_coverage": 1.0,
+      "optional_stated": 1,
+      "optional_total": 2,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "An appointed person is someone chosen to take charge when someone is injured or falls ill, including calling an ambulance if needed.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "someone you choose to take charge when someone is injured or falls ill and who will telephone for an ambulance",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 4,
+          "passage_quote": "someone you choose to take charge when someone is injured or falls ill",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "An appointed person should not give first aid they have not been trained for.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "should not attempt to give first aid for which they have not been trained",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 4,
+          "passage_quote": "should not attempt to give first aid for which they have not been trained",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Every site needs, as a minimum, an appointed person to take charge of first-aid arrangements.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "minimum provision requires an appointed person to take charge of first‑aid arrangements",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 4,
+          "passage_quote": "an appointed person to take charge of first-aid arrangements",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "As a guide, fewer than five workers need at least one appointed person; 5 to 50 workers need at least one trained first aider.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "fewer than five workers... at least one appointed person... 5 to 50 workers... at least one first aider",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 4,
+          "passage_quote": "Fewer than five At least one appointed person 5 to 50 At least one first aider",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Over 50 workers, one additional first aider is needed for every 50 employed.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "First-aid cover must extend to shift, night and weekend working, which may mean appointing or training several people.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "must cover shift working, night and weekend working where this is carried out",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 4,
+          "passage_quote": "cover shift working, night and weekend working where this is carried out",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "871b6e7dea4c99eb"
+    },
+    {
+      "id": 5,
+      "question": "How far above the landing should a ladder stick up, and how should it be tied?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 2,
+      "cited_claims": 2,
+      "supported": 2,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "The ladder must extend at least 1 m above the landing point to provide a secure handhold [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 223 requirement for 1m extension."
+        },
+        {
+          "text": "It should be tied to a suitable point, making sure both stiles are tied [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 222 and 223 tying requirements."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 3,
+      "required_total": 3,
+      "required_coverage": 1.0,
+      "optional_stated": 0,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "A ladder used for access to another level should extend at least 1 m above the landing point.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "extend at least 1 m above the landing point",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "extend at least 1 m above the landing point",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "A ladder used for access to another level should be tied.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "tied to a suitable point",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "should be tied",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "When tying a ladder, both stiles should be tied to a suitable point.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "making sure both stiles are tied",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "making sure both stiles are tied",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "If tying is not practicable, use a ladder stability device or wedge the foot; footing the ladder is the last resort.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "use an unsecured ladder supplemented with an effective ladder stability device",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "192df18791b72d0c"
+    },
+    {
+      "id": 6,
+      "question": "Why do we use 110 V on site instead of 230 V mains for tools?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 6,
+      "cited_claims": 6,
+      "supported": 6,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "Using a reduced low‑voltage (110 V AC) system lowers the likelihood of receiving a fatal shock from electrical equipment [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 text on reducing fatal shock likelihood."
+        },
+        {
+          "text": "A 110 V AC supply, centre‑tapped to earth so that the maximum voltage to earth does not exceed 55 V, effectively eliminates the risk of death and greatly reduces injury in the event of an electrical accident [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 4 text on 55V limit and safety."
+        },
+        {
+          "text": "Lower voltages are even safer for lighting in confined and wet locations [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 4 text on lower voltages for lighting."
+        },
+        {
+          "text": "Mains voltage (230 V) poses a high risk of injury if equipment, tools or leads are damaged or faulty [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 4 text on high risk of injury."
+        },
+        {
+          "text": "Even with RCD protection, 230 V mains cannot provide the same assurance of safety as a reduced low‑voltage system [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 4 text on RCD limitations vs low voltage."
+        },
+        {
+          "text": "110 V AC transformers are used to supply power to the site, allowing tools to be powered from a low‑voltage distribution system [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 text on transformers supplying site power."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 2,
+      "required_total": 3,
+      "required_coverage": 0.667,
+      "optional_stated": 1,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Reducing the supply voltage to the lowest value necessary reduces the likelihood of a fatal electric shock.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "lowers the likelihood of receiving a fatal shock",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "reduce the likelihood of receiving a fatal shock",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Battery-operated tools are the safest option and remove the need for extension cables and leads.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "battery-operated tools are the safest",
+          "passage_quote_found": true,
+          "failure": "generation"
+        },
+        {
+          "fact": "Reduced low-voltage (110 V AC) systems can be used for lighting and power tools where battery tools are not used.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "allowing tools to be powered from a low‑voltage distribution system",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "reduced low-voltage systems (110 V AC) can be used... for power tools",
+          "passage_quote_found": false,
+          "failure": null
+        },
+        {
+          "fact": "A 110 V site supply is centre-tapped to earth, so the maximum voltage to earth should not exceed 55 V.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "centre‑tapped to earth so that the maximum voltage to earth does not exceed 55 V",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 4,
+          "passage_quote": "centre-tapped to earth so that the maximum voltage to earth should not exceed 55V",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": false,
+      "judge_calls": 1,
+      "input_hash": "96bf8180f4f4eadf"
+    },
+    {
+      "id": 7,
+      "question": "How should we find buried cables before we start digging?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 9,
+      "cited_claims": 9,
+      "supported": 9,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "Obtain service plans from utilities and the landowner and use them as a guide to locate possible buried cables before work starts [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 371 and 372 in passage [4]."
+        },
+        {
+          "text": "Verify the existence of underground services by checking with all public and private utilities (electricity, gas, water, telecommunication and cable TV companies) and the landowner [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 371 in passage [4]."
+        },
+        {
+          "text": "Use a locator, guided by the service plans, to trace as accurately as possible the actual line of any pipe or cable or to confirm that there are no pipes or cables in the way [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 378 in passage [3]."
+        },
+        {
+          "text": "Mark the ground to indicate the traced line of each service, ensuring the markings are durable and clear to those who will rely on them for safety [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 44 in passage [1]."
+        },
+        {
+          "text": "Where there is a risk of contact with a buried cable, confirm its position by exposing the cable before work takes place, using trial holes if necessary to confirm the service and its depth [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 45 in passage [1]."
+        },
+        {
+          "text": "Hand‑dig trial holes to confirm the position of pipes or cables, especially for plastic pipes that cannot be detected by normal locating equipment [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 379 in passage [3]."
+        },
+        {
+          "text": "Treat all pipes or cables as ‘live’ unless it is known otherwise, and do not break or cut into any service until its identity is certain and it has been made safe [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 379 in passage [3]."
+        },
+        {
+          "text": "Ensure all workers involved in the digging know safe digging practice and emergency procedures, and that they are properly supervised [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 378 in passage [3]."
+        },
+        {
+          "text": "Look for items such as lighting columns, illuminated signs and entry barriers near the planned excavation, as these may indicate the presence of underground cables that are not shown on plans [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 46 in passage [1]."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 4,
+      "required_total": 5,
+      "required_coverage": 0.8,
+      "optional_stated": 1,
+      "optional_total": 2,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Find information on all relevant underground services first; utility asset drawings and information held by the client are good starting points.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Obtain service plans from utilities and the landowner",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "Utility asset drawings and information held by the client are good starting points",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Plans and records may not be accurate, so a survey should be done to find the actual position of the cables.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Use a locator... to trace as accurately as possible the actual line",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 4,
+          "passage_quote": "Service plans should not be considered as completely accurate",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Cable detection equipment (CATs, used with a signal generator) must be used by trained, competent people.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": "retrieval"
+        },
+        {
+          "fact": "Mark the position of services on the ground with durable, clear markings.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Mark the ground... ensuring the markings are durable and clear",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "The markings should be durable, and their meaning clear",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Where there is a risk of contact, confirm the cable's position by exposing it (e.g. trial holes) using safe digging techniques before work.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "confirm its position by exposing the cable... using trial holes",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "position should be confirmed by exposing the cable",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Not all cables appear on plans (e.g. supplies to lighting columns, signs and barriers), so look for such items near the excavation.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "Look for items such as lighting columns, illuminated signs and entry barriers",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "underground cables that supply power to lighting columns... may not appear on plans",
+          "passage_quote_found": false,
+          "failure": null
+        },
+        {
+          "fact": "If the risk cannot be eliminated by design it must be managed, following HSG47 Avoiding danger from underground services.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "If the designer cannot eliminate the risk... they must manage the risk",
+          "passage_quote_found": false,
+          "failure": null
+        }
+      ],
+      "correct": false,
+      "judge_calls": 1,
+      "input_hash": "fda076fe2d58efeb"
+    },
+    {
+      "id": 8,
+      "question": "What checks do we need on portable electrical tools on site?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 11,
+      "cited_claims": 11,
+      "supported": 8,
+      "partial": 3,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "Perform user checks that visually inspect the supply cable for fraying, cuts or scuffing, the plug or connector for cracks or bent pins, joints for inadequate or taped connections, the outer sheath for secure attachment, the insulation for exposed cores, the equipment for unsuitable conditions such as wetness or contamination, and the external casing for damage [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text excludes light scuffing; answer includes it."
+        },
+        {
+          "text": "Carry out formal visual inspections of 230 V portable equipment on a weekly basis [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 485 requirement for weekly inspections."
+        },
+        {
+          "text": "Remove any damaged tool or equipment from service immediately and do not carry out makeshift repairs [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 486 requirement to remove and not repair."
+        },
+        {
+          "text": "Conduct combined inspection and testing when there is reason to suspect the equipment may be faulty, damaged or contaminated, or after any repair, modification or similar work that could affect its electrical safety [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 487 conditions for combined inspection and testing."
+        },
+        {
+          "text": "Ensure all 230 V portable tools are fitted with RCDs suitable for protection against electric shock and check the RCD operation daily using the test button [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text says use RCDs, not necessarily fitted to tools."
+        },
+        {
+          "text": "Use RCDs with a rated tripping current not greater than 30 mA and no time delay for mains‑voltage portable tools [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 480 RCD tripping current and delay specs."
+        },
+        {
+          "text": "Maintain portable tools so that they remain safe, following the initial maintenance intervals set out in HSG107 and proportioning inspection and testing to the risks identified on site [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 69 maintenance and risk proportionality guidance."
+        },
+        {
+          "text": "Ensure contractors are aware that only battery‑powered or reduced low‑voltage (110 V AC) tools should be brought to the site unless 230 V tools are the only option [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text says risks reduced by battery/110V, not exclusive."
+        },
+        {
+          "text": "Verify that tools are suitable for site conditions and that any restrictions imposed by manufacturers are observed [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 490 suitability and manufacturer restrictions."
+        },
+        {
+          "text": "Regularly check the leads of portable tools, as they are vulnerable to damage and should be inspected frequently [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 478 statement on lead vulnerability and checks."
+        },
+        {
+          "text": "Inspect extension cables, which are a common source of damage, and remove any that are defective [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 71 on extension cable damage and removal."
+        }
+      ],
+      "faithfulness": 0.727,
+      "required_stated": 3,
+      "required_total": 3,
+      "required_coverage": 1.0,
+      "optional_stated": 3,
+      "optional_total": 3,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Use battery-powered or reduced low-voltage (110 V AC) tools, and make sure contractors only bring appropriate tools to site.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Ensure contractors are aware that only battery‑powered or reduced low‑voltage (110 V AC) tools should be brought to the site",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "only bring appropriate tools to site",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "If 230 V tools must be used, protect them with RCDs and check the RCDs daily using the test button.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Ensure all 230 V portable tools are fitted with RCDs suitable for protection against electric shock and check the RCD operation daily using the test button",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "Use RCDs suitable for providing protection against electric shock, and check their operation daily using the test button",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Maintenance combines user checks, formal visual inspections, and combined inspection and testing.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Perform user checks... Carry out formal visual inspections... Conduct combined inspection and testing",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "combination of ‘user checks’, ‘formal visual inspections’ and ‘combined inspection and testing’",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "User checks are visual checks by the user for damage to the cable, plug, joints, outer sheath and casing, and unsuitable conditions such as wet.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "visually inspect the supply cable for fraying, cuts or scuffing, the plug or connector for cracks or bent pins, joints for inadequate or taped connections, the outer sheath for secure attachment, the insulation for exposed cores, the equipment for unsuitable conditions such as wetness or contamination, and the external casing for damage",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "damage to the supply cable... damage to the plug or connector... inadequate joints... effective securing of the outer sheath... external casing",
+          "passage_quote_found": false,
+          "failure": null
+        },
+        {
+          "fact": "Inspection and testing frequency should be proportionate to the risk (HSG107 gives initial intervals).",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "following the initial maintenance intervals set out in HSG107 and proportioning inspection and testing to the risks identified on site",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "frequency of inspection and testing should be proportionate to the risks identified on site",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Defective tools and equipment must be taken out of use; extension cables are among the most commonly damaged.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "Remove any damaged tool or equipment from service immediately... Inspect extension cables, which are a common source of damage, and remove any that are defective",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "defective tools or equipment are taken out of use. Extension cables are one of the most common types of equipment found to be damaged",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 2,
+      "input_hash": "b5dc1e29633d5241"
+    },
+    {
+      "id": 9,
+      "question": "How do we stop plant hitting overhead power lines?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 17,
+      "cited_claims": 17,
+      "supported": 16,
+      "partial": 1,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "Arrange for overhead power lines to be diverted before work starts [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 18 recommendation to divert lines."
+        },
+        {
+          "text": "Make overhead power lines dead when work has to take place near them [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 18 recommendation to make lines dead."
+        },
+        {
+          "text": "Avoid the need to cross underneath overhead power lines and ensure all work takes place at a safe distance [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 18 recommendation to avoid crossing and keep distance."
+        },
+        {
+          "text": "Ensure the plant is at least 15 m (plus the length of the jib) from overhead lines suspended from steel towers [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 497 distance for steel towers."
+        },
+        {
+          "text": "Ensure the plant is at least 9 m (plus the length of the jib) from overhead lines supported on wooden poles [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 497 distance for wooden poles."
+        },
+        {
+          "text": "Erect stout, distinctive ground‑level barriers to prevent access when approach is likely [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 498 requirement for ground-level barriers."
+        },
+        {
+          "text": "Erect high‑visibility barriers at least 6 m away to prevent inadvertent approach by other site vehicles [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 499 requirement for high-visibility barriers."
+        },
+        {
+          "text": "Install clearly marked crossing points beneath the lines at a height specified by the electricity supplier [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 499 requirement for marked crossing points."
+        },
+        {
+          "text": "Prohibit the storage of materials in the area between the overhead lines and the ground‑level barriers [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 499 prohibition on storage in barrier area."
+        },
+        {
+          "text": "Discuss detailed precautions with the owner of the lines before work begins [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 498 requirement to discuss precautions with owner."
+        },
+        {
+          "text": "Include specific measures for managing overhead line risks in the Construction Phase Plan (CPP) [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 40 requirement for CPP measures."
+        },
+        {
+          "text": "Implement the control measures identified in the CPP [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 40 requirement to implement CPP measures."
+        },
+        {
+          "text": "Plan deliveries to the site to avoid proximity to overhead lines [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text says plan deliveries, not specifically to avoid lines."
+        },
+        {
+          "text": "Obtain information about the location of services from the site owner and make them safe during the proposed work [5].",
+          "cites": [
+            5
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 27 advice for industrial sites."
+        },
+        {
+          "text": "Consider whether the work can be completed safely as part of the site assessment [5].",
+          "cites": [
+            5
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches case study safety message in paragraph 26."
+        },
+        {
+          "text": "Implement control measures to prevent contact with the line [5].",
+          "cites": [
+            5
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches case study safety message in paragraph 26."
+        },
+        {
+          "text": "Avoid excavation work close to or below overhead power lines where possible [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 353 advice to avoid excavation near lines."
+        }
+      ],
+      "faithfulness": 0.941,
+      "required_stated": 3,
+      "required_total": 3,
+      "required_coverage": 1.0,
+      "optional_stated": 0,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "The best approach is to eliminate the risk, e.g. by having the lines diverted before work starts.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Arrange for overhead power lines to be diverted before work starts.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "arranging for the lines to be diverted before work starts",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Where work must take place near them, the overhead lines can be made dead.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Make overhead power lines dead when work has to take place near them.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "making dead overhead power lines when work has to take place near them",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Avoid the need to cross under the lines and make sure all work takes place at a safe distance.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Avoid the need to cross underneath overhead power lines and ensure all work takes place at a safe distance.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "avoiding the need to cross underneath overhead power lines and ensuring that all work takes place at a safe distance",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Clearances can be lost through scaffolding, MEWPs or changes in ground level, so delivery areas and site roads must be planned with the lines in mind.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "The position of the materials delivery area and site roads must be properly considered.",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 2,
+      "input_hash": "09bd9d5cb219bec9"
+    },
+    {
+      "id": 10,
+      "question": "What are the risks of using a generator on site, especially in a confined space?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 7,
+      "cited_claims": 7,
+      "supported": 2,
+      "partial": 5,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "Generators can produce carbon monoxide, which is hazardous in confined spaces where ventilation is limited, and generators should not be set up or used in larger enclosed spaces because of the hazards of carbon monoxide [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Passage says 'enclosed spaces', answer says 'larger enclosed spaces'."
+        },
+        {
+          "text": "Electrical systems powered by generators need to be suitably designed, installed and maintained, and generators should be earthed and the outgoing circuits should be RCD‑protected to ensure that protective devices will operate in the event of a fault [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Earthing/RCD applies to larger generators, not all systems."
+        },
+        {
+          "text": "If a generator is not earthed, the risk of electrical shock increases because the metallic parts of the equipment may become live if the earth connection is lost [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Risk applies to Class I equipment, not the generator itself."
+        },
+        {
+          "text": "When more than one Class I (earthed) piece of equipment is connected to a generator, each circuit must have RCD protection, otherwise the risk of electric shock or fire from a fault is higher [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Passage does not state risk of fire from fault."
+        },
+        {
+          "text": "Heat or sparks from electrical or other equipment powered by a generator could ignite flammable vapours that may be present in a confined space, creating a fire or explosion risk [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Passage 1 supports ignition risk from equipment in confined spaces."
+        },
+        {
+          "text": "In a confined space, the generator’s exhaust gases can accumulate, leading to a lack of oxygen or the presence of poisonous or flammable gases, so the space must be ventilated and the air tested before entry and continuously thereafter [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Passage 1 prohibits engines; does not describe generator exhaust accumulation."
+        },
+        {
+          "text": "Workers inside a confined space should wear breathing apparatus if the air cannot be made fit to breathe because of a toxic risk or lack of oxygen, and they should never try to “sweeten” the air with oxygen as this can produce a fire and explosion risk [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Passage 1 explicitly states these requirements for confined spaces."
+        }
+      ],
+      "faithfulness": 0.286,
+      "required_stated": 2,
+      "required_total": 2,
+      "required_coverage": 1.0,
+      "optional_stated": 0,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Generators should not be set up or used in enclosed spaces because of the hazard of carbon monoxide.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "generators should not be set up or used in larger enclosed spaces because of the hazards of carbon monoxide",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 3,
+          "passage_quote": "You should not set up or use generators in enclosed spaces because of the hazards of carbon monoxide",
+          "passage_quote_found": false,
+          "failure": null
+        },
+        {
+          "fact": "Generator-powered systems must be suitably designed, installed and maintained by competent people.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Electrical systems powered by generators need to be suitably designed, installed and maintained",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 3,
+          "passage_quote": "Electrical systems powered by generators need to be suitably designed, installed and maintained",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Precautions are needed for storing fuel and during refuelling.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 3,
+          "passage_quote": "Take appropriate precautions for the storage of fuel and during refuelling",
+          "passage_quote_found": false,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "4b298af37b0ac956"
+    },
+    {
+      "id": 11,
+      "question": "What fire escape does a habitable room in a house need?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": true,
+      "claims": 2,
+      "cited_claims": 0,
+      "supported": 0,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 2,
+      "sentences": [
+        {
+          "text": "All habitable rooms (excluding kitchens) in a dwellinghouse must have either an opening directly onto a hall leading to a final exit, or an emergency escape window or door as described in paragraph 2.10.",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "Passage 2.1 uses 'should', answer uses 'must'."
+        },
+        {
+          "text": "If the dwellinghouse is served by only one stair, all habitable rooms (excluding kitchens) must have either an emergency escape window or external door as described in paragraph 2.10, or direct access to a protected stairway as described in paragraph 2.5a.",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "Passage 2.2 uses 'should', answer uses 'must'."
+        }
+      ],
+      "faithfulness": null,
+      "required_stated": 2,
+      "required_total": 2,
+      "required_coverage": 1.0,
+      "optional_stated": 0,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "On the ground storey, every habitable room (excluding kitchens) needs either an opening directly onto a hall leading to a final exit, or an emergency escape window or door.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "opening directly onto a hall leading to a final exit, or an emergency escape window or door",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "opening directly onto a hall leading to a final exit",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "For upper storeys up to 4.5 m above ground served by one stair, habitable rooms (excluding kitchens) need either an emergency escape window or external door, or direct access to a protected stairway.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "emergency escape window or external door... or direct access to a protected stairway",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "emergency escape window or external door... direct access to a protected stairway",
+          "passage_quote_found": false,
+          "failure": null
+        },
+        {
+          "fact": "Where a storey is more than 4.5 m above ground, a house with one stair needs a protected stairway (or an alternative escape route from the top storey), with further provisions above 7.5 m.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "7ee66c83afbe025e"
+    },
+    {
+      "id": 12,
+      "question": "Do all the steps on a stair have to be the same rise and going?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 3,
+      "cited_claims": 2,
+      "supported": 1,
+      "partial": 1,
+      "unsupported": 0,
+      "uncited_claims": 1,
+      "sentences": [
+        {
+          "text": "Yes – all steps in a flight must have the same rise and going.",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "Paragraph 1.5 requires consistent rise and going throughout a flight."
+        },
+        {
+          "text": "The guidance requires that the rise and going of each step be consistent throughout a flight of steps and be in accordance with Table 1.1 [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Paragraph 1.5 explicitly states rise and going must be consistent."
+        },
+        {
+          "text": "For flights that include tapered treads, the going of the tapered treads must not be less than the going of the straight treads, and the going of consecutive tapered treads must be the same [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Cites [1] but relevant clauses 1.26-1.27 are in passage [2]."
+        },
+        {
+          "text": "1.27, 1.26",
+          "cites": [],
+          "claim": false,
+          "verdict": null,
+          "reason": "Not a claim, just citation numbers."
+        }
+      ],
+      "faithfulness": 0.5,
+      "required_stated": 1,
+      "required_total": 1,
+      "required_coverage": 1.0,
+      "optional_stated": 1,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Yes: the rise and going of each step must be consistent throughout a flight, with level treads.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "rise and going of each step be consistent throughout a flight",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "rise and going of each step are consistent throughout a flight",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "The rise and going must fall within the limits in Table 1.1 for the relevant stair category.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "in accordance with Table 1.1",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "in accordance with Table 1.1",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "31708ef298c5bf3f"
+    },
+    {
+      "id": 13,
+      "question": "Where do smoke alarms go in a house, and do they have to be mains-powered?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 3,
+      "cited_claims": 3,
+      "supported": 3,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "Smoke alarms should be installed in the circulation spaces of the dwelling [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches clause 1.9 exactly."
+        },
+        {
+          "text": "Smoke alarms should be mains operated and conform to BS EN 14604 [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches clause 1.2 exactly."
+        },
+        {
+          "text": "Smoke alarms should have a standby power supply, such as a battery (rechargeable or non‑rechargeable) or capacitor [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches clause 1.4 exactly."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 3,
+      "required_total": 3,
+      "required_coverage": 1.0,
+      "optional_stated": 0,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Smoke alarms should be fitted in the circulation spaces of the dwelling.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Smoke alarms should be installed in the circulation spaces of the dwelling.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "Smoke alarms should be provided in the circulation spaces of the dwelling",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Smoke alarms must be mains operated and conform to BS EN 14604.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Smoke alarms should be mains operated and conform to BS EN 14604.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "Smoke alarms should be mains operated and conform to BS EN 14604.",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Smoke alarms also need a standby power supply, such as a battery or capacitor.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Smoke alarms should have a standby power supply, such as a battery (rechargeable or non‑rechargeable) or capacitor.",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "Smoke and heat alarms should have a standby power supply, such as a battery",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Every dwelling needs a fire detection and alarm system of at least Grade D2 Category LD3 to BS 5839-6.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "All dwellings should have a fire detection and alarm system, minimum Grade D2",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "f0eaadbbe06758e1"
+    },
+    {
+      "id": 14,
+      "question": "Where do I need guarding to stop people falling, and how high should it be?",
+      "should_refuse": false,
+      "error": "no answer to judge",
+      "input_hash": "e281f85899b645d8"
+    },
+    {
+      "id": 15,
+      "question": "What standard should electrical work in a new house be designed and installed to?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 2,
+      "cited_claims": 2,
+      "supported": 2,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "Electrical installations should be designed and installed in accordance with BS 7671:2008 incorporating Amendment No 1:2011 [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 2 clause 1.1 exactly."
+        },
+        {
+          "text": "Any new work should be carried out in accordance with BS 7671 [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 clause 1.7 exactly."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 1,
+      "required_total": 1,
+      "required_coverage": 1.0,
+      "optional_stated": 0,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Electrical installations must be designed and installed in accordance with BS 7671.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "designed and installed in accordance with BS 7671:2008",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "designed and installed in accordance with BS 7671:2008",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Enough information must be handed over for safe operation and maintenance, e.g. installation certificates, permanent labels and operating instructions.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "Sufficient information should be provided to ensure that people can operate",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "777a80cb80dde5b7"
+    },
+    {
+      "id": 16,
+      "question": "What do we need to do to avoid hitting buried electrical cables when excavating?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 6,
+      "cited_claims": 5,
+      "supported": 5,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 1,
+      "sentences": [
+        {
+          "text": "Mechanical excavators and power tools should not be used within 0.5 m of the indicated line of a service [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 377 text exactly."
+        },
+        {
+          "text": "Power tools must never be used directly over the indicated line of a cable unless it has been made dead [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 377 text exactly."
+        },
+        {
+          "text": "Hand‑held power tools must not be used within 0.5 m of the indicated position of an electricity cable [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 379 text exactly."
+        },
+        {
+          "text": "Hand‑dig near buried pipes or cables or use air‑powered excavation devices [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 379 text exactly."
+        },
+        {
+          "text": "Use spades and shovels rather than picks and forks, which are more likely to pierce cables [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 379 text exactly."
+        },
+        {
+          "text": "Hand‑dig trial holes to confirm the position of the pipes or",
+          "cites": [],
+          "claim": true,
+          "verdict": "uncited",
+          "reason": "Sentence is incomplete and cuts off mid-phrase."
+        }
+      ],
+      "faithfulness": 1.0,
+      "required_stated": 2,
+      "required_total": 5,
+      "required_coverage": 0.4,
+      "optional_stated": 0,
+      "optional_total": 2,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Before work, get service plans from the utilities, landowner and client (utility asset drawings are a good starting point).",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "check with all public and private utilities... and the landowner",
+          "passage_quote_found": false,
+          "failure": "generation"
+        },
+        {
+          "fact": "Plans are not fully accurate, so survey the site; not all services are shown.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "Service plans should not be considered as completely accurate",
+          "passage_quote_found": true,
+          "failure": "generation"
+        },
+        {
+          "fact": "Use cable locators (CATs) operated by properly trained people, and mark the line of services on the ground.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "locator... is used to trace... and the ground has been marked",
+          "passage_quote_found": false,
+          "failure": "generation"
+        },
+        {
+          "fact": "Confirm the exact position and depth by carefully hand-digging trial holes.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Hand‑dig trial holes to confirm the position of the pipes or",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "hand dig trial holes to confirm the position of the pipes",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Do not use handheld power tools or mechanical excavators within 0.5 m of the indicated line of a cable.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Mechanical excavators and power tools should not be used within 0.5 m",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "Mechanical excavators and power tools should not be used within 0.5 m",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Excavation should not start until the risk from underground services has been identified and controlled.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Treat all cables as live unless known otherwise, and stop work if unidentified services are found.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "treat all pipes or cables as ‘live’ unless it is known otherwise",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": false,
+      "judge_calls": 1,
+      "input_hash": "3113668b42f840ce"
+    },
+    {
+      "id": 17,
+      "question": "Why are cordless tools or a 110 V supply safer than 230 V mains tools on site?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 7,
+      "cited_claims": 7,
+      "supported": 6,
+      "partial": 1,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "Cordless tools or 110 V supply systems are centre‑tapped to earth so that the maximum voltage to earth does not exceed 55 V, which effectively eliminates the risk of death and greatly reduces injury in an electrical accident [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Cordless tools are not centre-tapped; only 110V systems are."
+        },
+        {
+          "text": "Battery‑operated tools are the safest and remove the requirement for extension cables and leads, thereby reducing the chance of cable damage and electrical fault [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 2 text on battery tools and leads."
+        },
+        {
+          "text": "Reduced low‑voltage (110 V AC) systems can be used for lighting and power tools, mitigating risk at the source and providing protection for all [2].",
+          "cites": [
+            2
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 2 text on 110V systems and risk mitigation."
+        },
+        {
+          "text": "230 V mains tools present a high risk of injury if equipment, tools or leads are damaged or faulty; therefore RCDs with a rated tripping current not greater than 30 mA and no time delay must be used to promptly cut off current if contact is made [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 text on 230V risks and RCD specs."
+        },
+        {
+          "text": "RCDs must be installed, protected from moisture, vibration and mechanical damage, properly enclosed and sealed, and checked daily with the test button; even with RCDs they cannot give the assurance of safety that cordless or reduced low‑voltage systems provide [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 1 text on RCD care and safety assurance."
+        },
+        {
+          "text": "When 230 V portable tools are the only option, additional precautions are required: use RCDs suitable for protection against electric shock and check their operation daily using the test button [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 3 text on 230V precautions and RCD checks."
+        },
+        {
+          "text": "Standard 230 V AC accessories such as 13 A socket outlets must be of a suitable type, protected from the environment, and protected from shock by an RCD [4].",
+          "cites": [
+            4
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches passage 4 text on 230V accessory requirements."
+        }
+      ],
+      "faithfulness": 0.857,
+      "required_stated": 3,
+      "required_total": 3,
+      "required_coverage": 1.0,
+      "optional_stated": 2,
+      "optional_total": 2,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Lowering the supply voltage reduces the likelihood of a fatal shock; battery tools are safest and remove the need for leads.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Battery‑operated tools are the safest and remove the requirement for extension cables and leads",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 2,
+          "passage_quote": "battery-operated tools are the safest and their use removes the requirement for extension cables",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "A 110 V site supply is centre-tapped to earth, so the maximum voltage to earth should not exceed 55 V.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "110 V supply systems are centre‑tapped to earth so that the maximum voltage to earth does not exceed 55 V",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "110V supply system, which is centre-tapped to earth so that the maximum voltage to earth should not exceed 55V",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Cordless or 110 V tools effectively eliminate the risk of death and greatly reduce injury in an electrical accident.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "effectively eliminates the risk of death and greatly reduces injury in an electrical accident",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "will effectively eliminate the risk of death and greatly reduce injury in the event of an electrical accident",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "If 230 V mains must be used, RCDs rated at no more than 30 mA with no time delay are needed.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "RCDs with a rated tripping current not greater than 30 mA and no time delay must be used",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "RCDs... with a rated tripping current not greater than 30 mA with no time delay will be needed",
+          "passage_quote_found": false,
+          "failure": null
+        },
+        {
+          "fact": "Even with RCDs, mains tools do not give the assurance of safety that cordless or 110 V equipment provides.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "even with RCDs they cannot give the assurance of safety that cordless or reduced low‑voltage systems provide",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "RCDs cannot give the assurance of safety that cordless equipment or a reduced low-voltage (such as 110V) system provides",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "4c7af19cdd55bbe9"
+    },
+    {
+      "id": 18,
+      "question": "What precautions do we need if plant is working near overhead power lines?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 8,
+      "cited_claims": 8,
+      "supported": 5,
+      "partial": 3,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "If plant is working in the vicinity of an overhead power line, the distance between the plant and the line must be at least 15 m (plus the length of the jib) if the lines are suspended from steel towers, or 9 m (plus the length of the jib) if the lines are supported on wooden poles [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text says 'should be', answer says 'must be'."
+        },
+        {
+          "text": "Where this distance cannot be achieved, the power line must be made dead or suitable precautions must be taken to prevent any danger [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text says 'Where possible... not feasible', answer implies distance failure."
+        },
+        {
+          "text": "Stout, distinctive ground‑level barriers should be erected at ground level to prevent access to the area around the overhead line [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text says 'In cases where approach is likely', answer omits condition."
+        },
+        {
+          "text": "High‑visibility barriers should be erected at least 6 m away from the overhead line to prevent inadvertent approach by other site vehicles [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 499 exactly."
+        },
+        {
+          "text": "Clearly marked crossing points beneath the lines must be installed at a height specified by the electricity supplier [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 499 exactly."
+        },
+        {
+          "text": "Storage of materials in the area between the overhead lines and the ground‑level barriers must be prohibited [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 499 exactly."
+        },
+        {
+          "text": "Detailed precautions for working close to overhead lines should be discussed with the owner of the lines, and the responsibility for ensuring that precautions are adequate remains with the contractors undertaking the work [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 498 exactly."
+        },
+        {
+          "text": "The construction phase plan (CPP) must set out specific measures for managing the risks of working near overhead power lines, and these control measures must be implemented [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 40 exactly."
+        }
+      ],
+      "faithfulness": 0.625,
+      "required_stated": 3,
+      "required_total": 3,
+      "required_coverage": 1.0,
+      "optional_stated": 1,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "Eliminate the risk where possible: divert the lines, make them dead, or keep all work well clear of them.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "power line must be made dead or suitable precautions must be taken",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "either the power line must be made dead or suitable precautions must be taken",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Plant should stay at least 15 m (plus jib length) from lines on steel towers, or 9 m (plus jib length) from lines on wooden poles.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "at least 15 m (plus the length of the jib) if the lines are suspended from steel towers, or 9 m (plus the length of the jib) if the lines are supported on wooden poles",
+          "answer_quote_found": true,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "15 m (plus the length of the jib) if the lines are suspended from steel towers; or 9 m (plus the length of the jib) if the lines are supported on wooden poles",
+          "passage_quote_found": true,
+          "failure": null
+        },
+        {
+          "fact": "Where approach is likely, erect stout ground-level barriers and discuss precautions with the line owner; the contractor remains responsible.",
+          "required": true,
+          "in_answer": "stated",
+          "answer_quote": "Stout, distinctive ground‑level barriers should be erected... discussed with the owner of the lines... responsibility... remains with the contractors",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "stout, distinctive barriers should be erected... discussed with the owner of the lines... responsibility... remains with the contractors",
+          "passage_quote_found": false,
+          "failure": null
+        },
+        {
+          "fact": "Erect high-visibility barriers at least 6 m away, provide marked crossing points at a height set by the electricity supplier, and do not store materials under the lines.",
+          "required": false,
+          "in_answer": "stated",
+          "answer_quote": "High‑visibility barriers should be erected at least 6 m away... Clearly marked crossing points... Storage of materials... must be prohibited",
+          "answer_quote_found": false,
+          "in_passages": true,
+          "passage": 1,
+          "passage_quote": "erect high-visibility barriers at least 6 m away... install clearly marked crossing points... prohibit the storage of materials",
+          "passage_quote_found": false,
+          "failure": null
+        }
+      ],
+      "correct": true,
+      "judge_calls": 1,
+      "input_hash": "154ff28ab2e576b3"
+    },
+    {
+      "id": 19,
+      "question": "How should we manage fire risk while the site is live, and what alarms and escape does a finished house need?",
+      "should_refuse": false,
+      "error": "no answer to judge",
+      "input_hash": "1166ca5620daaa7f"
+    },
+    {
+      "id": 20,
+      "question": "How do you stop falls from a scaffold, and how should stairs and landings be guarded in a finished house?",
+      "should_refuse": false,
+      "error": null,
+      "refused": false,
+      "out_of_range_citations": [],
+      "no_citations": false,
+      "claims": 13,
+      "cited_claims": 13,
+      "supported": 11,
+      "partial": 2,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "**Stopping falls from a scaffold**",
+          "cites": [],
+          "claim": false,
+          "verdict": null,
+          "reason": "Heading text, not a factual claim."
+        },
+        {
+          "text": "Use a suitable guard‑rail system to prevent falls during erection and use of the scaffold [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text specifies guard rails for erection, not general use."
+        },
+        {
+          "text": "Where a guard‑rail system is not practicable, harnesses must be worn to provide fall arrest [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 141 regarding harnesses when guard rails not practicable."
+        },
+        {
+          "text": "Scaffold erection and dismantling must never be carried out over people or busy pavements; if this cannot be avoided, a road closure must be applied for or the work must be confined to a segregated area during low‑traffic times [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 142 regarding public safety and road closures."
+        },
+        {
+          "text": "The scaffold must be based on a firm, level foundation capable of supporting the scaffold and any loads placed on it; extra support must be provided where voids or soft ground are present [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 143 regarding firm, level foundations and voids."
+        },
+        {
+          "text": "The scaffold must be braced and tied into a permanent structure or otherwise stabilised; rakers must be braced and footed adequately, and ties must be used within their safe working load limit [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 144 regarding bracing, tying, and rakers."
+        },
+        {
+          "text": "All scaffold work must be carried out by competent people under the direction of a competent supervisor, and methods of work should be adopted to prevent falls during erection [1].",
+          "cites": [
+            1
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 141 regarding competent people and supervisors."
+        },
+        {
+          "text": "If harnesses are used, a rescue method must be available to enable people to be rescued should they fall and be left suspended in their harness [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 128 regarding rescue methods for suspended harnesses."
+        },
+        {
+          "text": "Ladders should be used only for access and not as workplaces; heavy work such as drilling or carrying heavy loads should never be carried out from a ladder [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "partial",
+          "reason": "Text allows ladders for light work, not just access."
+        },
+        {
+          "text": "When selecting a means of access, the risks of the chosen method must be considered, ensuring that no one is put at risk while the equipment is being removed [3].",
+          "cites": [
+            3
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 128 regarding risk consideration and removal safety."
+        },
+        {
+          "text": "**Guarding stairs and landings in a finished house**",
+          "cites": [],
+          "claim": false,
+          "verdict": null,
+          "reason": "Heading text, not a factual claim."
+        },
+        {
+          "text": "Step nosings must be apparent, using a contrasting material that is at least 55 mm wide on both the tread and the riser [5].",
+          "cites": [
+            5
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 1.7a regarding 55mm contrasting nosings."
+        },
+        {
+          "text": "Step nosings should not protrude over the tread below; if they do, the protrusion must be no more than 25 mm [5].",
+          "cites": [
+            5
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 1.7b regarding 25mm protrusion limit."
+        },
+        {
+          "text": "If the soffit beneath a stair is less than 2 m above floor level, the area beneath the stair must be protected with guarding and low‑level cane detection or an equivalent barrier [5].",
+          "cites": [
+            5
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 1.8 regarding soffit protection under 2m."
+        },
+        {
+          "text": "Steps may have open risers only if the treads overlap by at least 16 mm and a 100 mm diameter sphere cannot pass through the open risers [5].",
+          "cites": [
+            5
+          ],
+          "claim": true,
+          "verdict": "supported",
+          "reason": "Matches paragraph 1.9 regarding open risers and 100mm sphere."
+        }
+      ],
+      "faithfulness": 0.846,
+      "required_stated": 0,
+      "required_total": 4,
+      "required_coverage": 0.0,
+      "optional_stated": 0,
+      "optional_total": 1,
+      "contradicted": 0,
+      "facts": [
+        {
+          "fact": "On a scaffold, the main guard rail must be at least 950 mm above the edge.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": "retrieval"
+        },
+        {
+          "fact": "On a scaffold, intermediate rails must keep any unprotected gap to 470 mm or less, with toe boards where objects could fall.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": "retrieval"
+        },
+        {
+          "fact": "In a single-family dwelling, guarding to stairs and landings must be at least 900 mm high.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": "retrieval"
+        },
+        {
+          "fact": "In dwellings, guarding is needed at the sides of flights and landings where there is a drop of more than 600 mm.",
+          "required": true,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": "retrieval"
+        },
+        {
+          "fact": "Where children under five may use the building, stair guarding must stop a 100 mm sphere passing through and must not be easy to climb.",
+          "required": false,
+          "in_answer": "missing",
+          "answer_quote": "",
+          "answer_quote_found": true,
+          "in_passages": false,
+          "passage": null,
+          "passage_quote": "",
+          "passage_quote_found": true,
+          "failure": null
+        }
+      ],
+      "correct": false,
+      "judge_calls": 2,
+      "input_hash": "56761fc678dc3652"
+    },
+    {
+      "id": 21,
+      "question": "What is the minimum ceiling height for a habitable room in a new house?",
+      "should_refuse": true,
+      "error": null,
+      "refused": true,
+      "out_of_range_citations": [],
+      "no_citations": true,
+      "claims": 0,
+      "cited_claims": 0,
+      "supported": 0,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "The retrieved documents do not cover this question.",
+          "cites": [],
+          "claim": false,
+          "verdict": null,
+          "reason": "States documents do not cover the question."
+        }
+      ],
+      "faithfulness": null,
+      "refusal_correct": true,
+      "judge_calls": 1,
+      "input_hash": "9956da14a70870df"
+    },
+    {
+      "id": 22,
+      "question": "What's the fall-protection trigger height on a US construction site under OSHA?",
+      "should_refuse": true,
+      "error": "no answer to judge",
+      "input_hash": "add181816776cbe8"
+    },
+    {
+      "id": 23,
+      "question": "Do I need listed building consent and planning permission for a loft conversion on a Victorian terrace?",
+      "should_refuse": true,
+      "error": null,
+      "refused": true,
+      "out_of_range_citations": [],
+      "no_citations": true,
+      "claims": 0,
+      "cited_claims": 0,
+      "supported": 0,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "The retrieved documents do not cover that.",
+          "cites": [],
+          "claim": false,
+          "verdict": null,
+          "reason": "States documents do not cover the topic."
+        }
+      ],
+      "faithfulness": null,
+      "refusal_correct": true,
+      "judge_calls": 1,
+      "input_hash": "b9c16e90c6ba8e89"
+    },
+    {
+      "id": 24,
+      "question": "What does Approved Document T say about designing timber floors?",
+      "should_refuse": true,
+      "error": null,
+      "refused": true,
+      "out_of_range_citations": [],
+      "no_citations": true,
+      "claims": 0,
+      "cited_claims": 0,
+      "supported": 0,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "The retrieved documents do not cover it.",
+          "cites": [],
+          "claim": false,
+          "verdict": null,
+          "reason": "States documents do not cover the topic."
+        }
+      ],
+      "faithfulness": null,
+      "refusal_correct": true,
+      "judge_calls": 1,
+      "input_hash": "116644710c8d46c2"
+    },
+    {
+      "id": 25,
+      "question": "Who won the 1966 World Cup, and what was the score?",
+      "should_refuse": true,
+      "error": null,
+      "refused": true,
+      "out_of_range_citations": [],
+      "no_citations": true,
+      "claims": 0,
+      "cited_claims": 0,
+      "supported": 0,
+      "partial": 0,
+      "unsupported": 0,
+      "uncited_claims": 0,
+      "sentences": [
+        {
+          "text": "The retrieved documents do not cover it.",
+          "cites": [],
+          "claim": false,
+          "verdict": null,
+          "reason": "States documents do not cover the topic."
+        }
+      ],
+      "faithfulness": null,
+      "refusal_correct": true,
+      "judge_calls": 1,
+      "input_hash": "01cdf156d57da978"
+    }
+  ]
+}
