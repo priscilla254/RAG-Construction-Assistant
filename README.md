@@ -29,10 +29,10 @@ The demo has a question box, cited-only sources, and a **test gallery** of label
 | Embeddings | `BAAI/bge-small-en-v1.5` (384-d) |
 | Vector store | Chroma (cosine, local) |
 | Keyword search | BM25 (`rank-bm25`) |
-| Fusion | Reciprocal rank fusion (0.7 vector / 0.3 BM25), then max 3 chunks per PDF |
+| Fusion | Reciprocal rank fusion (0.7 vector / 0.3 BM25), then max 3 chunks per PDF, each widened to its neighbouring paragraphs |
 | Generation | Groq `openai/gpt-oss-20b` |
 | App | Streamlit |
-| Eval | 25-question set, recall@k on source + paragraph/clause |
+| Eval | 25-question set: recall@k on source + paragraph/clause, and an LLM judge (`qwen/qwen3.8-27b`) for answer facts and faithfulness |
 
 ## Setup
 
@@ -85,6 +85,10 @@ python -m pytest tests
 
 ## Results
 
+The full findings, written for stakeholders, are in [docs/report.md](docs/report.md), along with the experiments planned next.
+
+### Retrieval
+
 Retrieval is scored on `eval/eval_set.json` (20 labeled questions + 5 unlabeled negatives that are excluded from the mean). Gold is **source PDF + paragraph/clause**, not chunk id.
 
 Shipped config: hybrid RRF, **k = 5**, **max 3 chunks per PDF**.
@@ -105,6 +109,24 @@ The remaining two misses are **right PDF, wrong paragraph** (buried cables: HSG1
 python scripts/run_eval.py --k 5 --output eval/results.json   # never write to a committed eval/results-*.json
 ```
 
+### Answer quality
+
+A judge model from a different family checks each answer against the 61 required facts in the eval set and grades every cited sentence against its passage (`eval/judgments.json`). Its verdicts were checked against 103 independent labels (kappa 0.90 for facts, 1.0 for refusals). The labels were made by Claude acting as a domain expert restricted to the source documents, not by a person.
+
+| Measure | Score |
+|---|---|
+| Required facts stated | 45/61; 11/20 answers fully correct |
+| Contradicted facts | 0 |
+| Faithfulness (supported / cited claims) | 0.883 |
+| Out-of-scope questions refused | 5/5; no answerable question refused |
+
+Of the 16 missed facts, 9 were in the passages the model was given and 7 were never retrieved (mostly two-topic questions).
+
+```powershell
+python scripts/generate_answers.py --output eval/answers-new.json
+python scripts/judge_answers.py --answers eval/answers-new.json --output eval/judgments-new.json --baseline eval/judgments.json
+```
+
 ## Design decisions
 
 **Per-document chunking, not one splitter for all three PDFs.** Approved Documents are cited by clause (`3.24`, Part A's `2D1`); HSG141/HSG150 are cited by numbered paragraph. Splitting on a fixed token window mixed clauses and stranded headings on the previous chunk. Each strategy splits on the document's own units, trims trailing headings, and attaches a context prefix (Part / section / clause or paragraph) for the embedder. What is **embedded** is prefix + body; what is **shown** to the model is body only, so the prefix cannot leak into the answer as a fake quote.
@@ -112,6 +134,8 @@ python scripts/run_eval.py --k 5 --output eval/results.json   # never write to a
 **Hybrid BM25 + dense retrieval, fused with RRF.** Vector search handles paraphrase (“110 V tools” vs “reduced low voltage”). BM25 recovers exact measures and clause ids the embedder ranks poorly — on the original smoke tests, vector-only was 4/5 and hybrid 5/5 (Part K rise-and-going). RRF uses ranks, not raw scores, so Chroma distances and BM25 weights stay on one scale: `0.7 / (60 + rank_vec) + 0.3 / (60 + rank_bm25)`.
 
 **Cap at three chunks per PDF after fusion, not independent hybrid inside each PDF.** One source can monopolise the top five (MAD “first aid” pages crowding out HSG150 paras 94–97). A per-source hybrid that always merged three ranked lists round-robinned irrelevant PDFs to rank 1 and **hurt** recall@5 (0.80 → 0.75). Walking the global ranking and skipping a PDF after three hits, then backfilling if nothing else is in the pool, lifted recall@5 to **0.90** with no scored regressions (0.925 under the current evaluator).
+
+**Widen each hit to its neighbours.** Chunks are cut at paragraph or clause boundaries, so the best match often sits next to the paragraph holding the figure (the scaffold question matched paras 150–151; the 950 mm and 470 mm rail heights are in para 149). Each hit is widened by one chunk either side in the same section, and overlapping windows merge into one passage. Recall@5 is unchanged, but required facts missed because they were never retrieved fell from 20 to 7, and answers went from 38/61 to 45/61 required facts.
 
 **Grounded generation, not “chat over PDFs”.** The LLM sees only retrieved passages. Claims must use `[n]`; the source list is built from chunk headings so document names cannot be invented. Streamlit shows cited passages only. This is guidance from the source documents, not legal advice.
 
@@ -129,8 +153,9 @@ The eval's key facts follow the corpus, not current law, because they test wheth
 ```
 src/rag_assistant/     ingest, per-doc chunkers, embedder, Chroma, BM25, retriever, generator
 app.py                 Streamlit demo
-eval/                  labeled questions + recall@k scorer
-scripts/               ingest / chunk / embed / cli / run_eval
+eval/                  labeled questions, recall@k scorer, baseline answers, judge verdicts, hand labels
+scripts/               ingest / chunk / embed / cli / run_eval / generate_answers / judge_answers
+docs/                  architecture notes and the findings report
 config.yaml            k, RRF weights, max_per_source, model names
 ```
 
